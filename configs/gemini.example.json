@@ -1,0 +1,11 @@
+{
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "api_key_env": "GEMINI_API_KEY",
+  "max_requests": 201,
+  "concurrency": 1,
+  "retry_limit": 2,
+  "input_price_per_million": null,
+  "output_price_per_million": null,
+  "max_budget": null
+}

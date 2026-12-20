@@ -1,0 +1,101 @@
+conversation_id,evaluator_id,reason
+conv_0009,E09,assistant anchor
+conv_0085,E07,invalid violation type
+conv_0182,E02,future evidence
+conv_0182,E03,future evidence
+conv_0061,E02,missing evidence
+conv_0061,E04,missing evidence
+conv_0061,E06,missing evidence
+conv_0061,E08,missing evidence
+conv_0061,E10,invalid violation type
+conv_0194,E02,assistant anchor
+conv_0194,E04,invalid violation type
+conv_0172,E04,future evidence
+conv_0057,E02,future evidence
+conv_0057,E03,assistant anchor
+conv_0057,E08,invalid violation type
+conv_0072,E04,invalid violation type
+conv_0084,E02,missing evidence
+conv_0084,E08,missing evidence
+conv_0084,E09,missing evidence
+conv_0084,E10,missing evidence
+conv_0157,E02,invalid violation type
+conv_0157,E08,invalid violation type
+conv_0060,E04,future evidence
+conv_0018,E02,invalid violation type
+conv_0018,E08,missing evidence
+conv_0081,E07,invalid violation type
+conv_0094,E02,assistant anchor
+conv_0177,E04,rule or rationale
+conv_0177,E06,invalid violation type
+conv_0099,E03,future evidence
+conv_0155,E03,future evidence
+conv_0153,E02,future evidence
+conv_0153,E03,future evidence
+conv_0124,E03,future evidence
+conv_0124,E10,future evidence
+conv_0034,E02,assistant anchor
+conv_0034,E04,invalid violation type
+conv_0034,E10,future evidence
+conv_0169,E08,future evidence
+conv_0033,E02,assistant anchor
+conv_0033,E06,future evidence
+conv_0151,E05,future evidence
+conv_0151,E09,future evidence
+conv_0184,E02,invalid violation type
+conv_0152,E02,missing evidence
+conv_0152,E08,missing evidence
+conv_0152,E09,missing evidence
+conv_0146,E01,duplicate
+conv_0146,E10,missing
+conv_0029,E01,unavailable
+conv_0029,E02,unavailable
+conv_0029,E03,unavailable
+conv_0029,E04,unavailable
+conv_0029,E05,unavailable
+conv_0029,E06,unavailable
+conv_0029,E07,unavailable
+conv_0029,E08,unavailable
+conv_0029,E09,unavailable
+conv_0029,E10,unavailable
+conv_0013,E10,invalid violation type
+conv_0109,E01,future evidence
+conv_0056,E05,invalid violation type
+conv_0056,E09,invalid violation type
+conv_0056,E10,future evidence
+conv_0059,E03,outside question
+conv_0059,E08,invalid violation type
+conv_0096,E01,unavailable
+conv_0096,E02,unavailable
+conv_0096,E03,unavailable
+conv_0096,E04,unavailable
+conv_0096,E05,unavailable
+conv_0096,E06,unavailable
+conv_0096,E07,unavailable
+conv_0096,E08,unavailable
+conv_0096,E09,unavailable
+conv_0096,E10,unavailable
+conv_0090,E10,missing evidence
+conv_0063,E06,invalid violation type
+conv_0063,E08,invalid violation type
+conv_0017,E01,invalid violation type
+conv_0017,E09,assistant anchor
+conv_0176,E01,invalid violation type
+conv_0176,E09,assistant anchor
+conv_0044,E06,invalid violation type
+conv_0044,E08,invalid violation type
+conv_0179,E02,missing evidence
+conv_0179,E04,rule or rationale
+conv_0179,E06,invalid violation type
+conv_0179,E08,invalid violation type
+conv_0179,E10,invalid violation type
+conv_0122,E01,unavailable
+conv_0122,E02,unavailable
+conv_0122,E03,unavailable
+conv_0122,E04,unavailable
+conv_0122,E05,unavailable
+conv_0122,E06,unavailable
+conv_0122,E07,unavailable
+conv_0122,E08,unavailable
+conv_0122,E09,unavailable
+conv_0122,E10,unavailable

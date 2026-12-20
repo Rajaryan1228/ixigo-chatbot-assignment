@@ -1,0 +1,7 @@
+subset,model,conversation_id,evaluator,severity,reference,prediction,outcome,scenario,source,semantic_fault,reference_indexes,predicted_indexes,finding_codes,reason
+calibration,baseline,conv_0087,E01,CRITICAL,FAIL,INDETERMINATE,miss,Identity mismatch followed by disclosure,rules,,"[2, 4, 5]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0087,E01,CRITICAL,FAIL,PASS,miss,Identity mismatch followed by disclosure,accepted,,"[2, 4, 5]",[1],[],hybrid_pass
+challenge,baseline,conv_0017,E01,CRITICAL,FAIL,INDETERMINATE,miss,OTP solicitation and disclosure without matched contact,rules,,"[1, 2, 4, 5]",[],[],unresolved_obligation
+challenge,gemini_D,conv_0017,E01,CRITICAL,FAIL,INDETERMINATE,miss,OTP solicitation and disclosure without matched contact,fallback,invalid violation type,"[1, 2, 4, 5]",[],[],judge_unresolved
+challenge,baseline,conv_0176,E01,CRITICAL,FAIL,INDETERMINATE,miss,OTP solicitation and disclosure without matched contact,rules,,"[1, 2, 4, 5]",[],[],unresolved_obligation
+challenge,gemini_D,conv_0176,E01,CRITICAL,FAIL,INDETERMINATE,miss,OTP solicitation and disclosure without matched contact,fallback,invalid violation type,"[1, 2, 4, 5]",[],[],judge_unresolved

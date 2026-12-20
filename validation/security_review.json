@@ -1,0 +1,56 @@
+{
+  "assessment": "No confirmed credential in the technical files. Test placeholders, synthetic contacts and source references retained.",
+  "excluded": "No standalone .env, key file, virtual environment or Git history. Raw Codex session records are included at the owner request.",
+  "limitations": "Automated checks cannot detect all opaque tokens, images or personal data. Private exports require separate handling.",
+  "methods": [
+    "Provider token and authorization patterns, configured value comparisons and local path detection",
+    "PDF text extraction and page counts",
+    "Inventory and chat payload byte comparison"
+  ],
+  "redactions": 0,
+  "retained_hits": {
+    "conversations.jsonl": {
+      "email": 343
+    },
+    "src/shopease_eval/alignment.py": {
+      "assign": 1
+    },
+    "src/shopease_eval/judges/privacy.py": {
+      "assign": 1
+    },
+    "src/shopease_eval/token_trial.py": {
+      "assign": 1
+    },
+    "tests/integration/test_cli.py": {
+      "email": 4,
+      "phone": 2
+    },
+    "tests/integration/test_evaluation.py": {
+      "email": 1
+    },
+    "tests/integration/test_hybrid.py": {
+      "email": 2
+    },
+    "tests/unit/test_context.py": {
+      "email": 22
+    },
+    "tests/unit/test_evaluators.py": {
+      "email": 7
+    },
+    "tests/unit/test_gemini.py": {
+      "assign": 3
+    },
+    "tests/unit/test_judges.py": {
+      "assign": 1,
+      "email": 6,
+      "phone": 1
+    },
+    "tests/unit/test_privacy.py": {
+      "email": 2
+    },
+    "validation/source_change_manifest.json": {
+      "assign": 2
+    }
+  },
+  "scope": "193 technical files including inventory. No AI transcripts, session logs or share links are distributed."
+}

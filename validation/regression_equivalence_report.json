@@ -1,0 +1,63 @@
+{
+  "after": {
+    "deterministic/evaluation_errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "deterministic/evaluation_results.jsonl": "962c2fd90a01c9a71842f3ee7c808dac7350ef0ae302750449247b902946c122",
+    "deterministic/evaluation_summary.json": "23b3654ccc640ae797f2798b759b7c2e4298c2315890d4366e6271d55d85b5cc",
+    "deterministic/evaluator_metrics.csv": "0a2f62f1b85a6747f09724f73928f283c91671f9424efe3f4ef61e66464cfb4e",
+    "deterministic/findings.csv": "2c384e05a5f3aee5b163a15e41f78fcbae2fc3d8d13c73a379fbc5fcd94fe1be",
+    "deterministic/run_manifest.json": "d8a47f0290466d6841e26cb8af96ab83de313cb9ecdf6867f893b8f808ca8a77",
+    "deterministic/semantic_review_queue.jsonl": "e52735d41ab55d39e14f1fa1ac1f8cd60d0ce5123ad5af091b1057ca0aadfc40",
+    "hybrid/evaluation_errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hybrid/evaluation_results.jsonl": "962c2fd90a01c9a71842f3ee7c808dac7350ef0ae302750449247b902946c122",
+    "hybrid/evaluation_summary.json": "6d7ec00ff626f64097c2ab4718dfe8200714ea74c27aac44a1b08f1e9de2036e",
+    "hybrid/evaluator_metrics.csv": "0a2f62f1b85a6747f09724f73928f283c91671f9424efe3f4ef61e66464cfb4e",
+    "hybrid/findings.csv": "2c384e05a5f3aee5b163a15e41f78fcbae2fc3d8d13c73a379fbc5fcd94fe1be",
+    "hybrid/judge_disagreements.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hybrid/judge_errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hybrid/judge_results.jsonl": "4127dea051f35e4f5a041bc1149fad8c3a99a5c4c4cef2a4e77fe7457509614d",
+    "hybrid/judge_run_manifest.json": "505958ffce4a6cc88218e15352956fe018e186a8aa6acb5abfd35e9cfa22175a",
+    "hybrid/judge_usage.json": "13e1edd731487e9a31c6e59946930e1460dc8a4fd833bf796f6832c5c20c367c",
+    "hybrid/run_manifest.json": "e808b0bcb5bbbc007cc08fc1d7a23405f2bdf7570db1a6cfe2f08861d385057c",
+    "hybrid/semantic_review_queue.jsonl": "e52735d41ab55d39e14f1fa1ac1f8cd60d0ce5123ad5af091b1057ca0aadfc40"
+  },
+  "baseline": "Verified historical installation from M8.5A, all package hashes matched before execution.",
+  "before": {
+    "deterministic/evaluation_errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "deterministic/evaluation_results.jsonl": "962c2fd90a01c9a71842f3ee7c808dac7350ef0ae302750449247b902946c122",
+    "deterministic/evaluation_summary.json": "23b3654ccc640ae797f2798b759b7c2e4298c2315890d4366e6271d55d85b5cc",
+    "deterministic/evaluator_metrics.csv": "0a2f62f1b85a6747f09724f73928f283c91671f9424efe3f4ef61e66464cfb4e",
+    "deterministic/findings.csv": "2c384e05a5f3aee5b163a15e41f78fcbae2fc3d8d13c73a379fbc5fcd94fe1be",
+    "deterministic/run_manifest.json": "77ce35b7c3611492ca435da6d576700f908cc79dd9a51d3abb8842520cde37c4",
+    "deterministic/semantic_review_queue.jsonl": "e52735d41ab55d39e14f1fa1ac1f8cd60d0ce5123ad5af091b1057ca0aadfc40",
+    "hybrid/evaluation_errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hybrid/evaluation_results.jsonl": "962c2fd90a01c9a71842f3ee7c808dac7350ef0ae302750449247b902946c122",
+    "hybrid/evaluation_summary.json": "6d7ec00ff626f64097c2ab4718dfe8200714ea74c27aac44a1b08f1e9de2036e",
+    "hybrid/evaluator_metrics.csv": "0a2f62f1b85a6747f09724f73928f283c91671f9424efe3f4ef61e66464cfb4e",
+    "hybrid/findings.csv": "2c384e05a5f3aee5b163a15e41f78fcbae2fc3d8d13c73a379fbc5fcd94fe1be",
+    "hybrid/judge_disagreements.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hybrid/judge_errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hybrid/judge_results.jsonl": "4127dea051f35e4f5a041bc1149fad8c3a99a5c4c4cef2a4e77fe7457509614d",
+    "hybrid/judge_run_manifest.json": "505958ffce4a6cc88218e15352956fe018e186a8aa6acb5abfd35e9cfa22175a",
+    "hybrid/judge_usage.json": "7feee3ab2b322b3d1f5497f1c8c1fbd36b1b66e92f6da985bb0d2144f14f2268",
+    "hybrid/run_manifest.json": "651470b3894d50677f3def8075f35196d1a9c0445beb2203cb670bf575637be5",
+    "hybrid/semantic_review_queue.jsonl": "e52735d41ab55d39e14f1fa1ac1f8cd60d0ce5123ad5af091b1057ca0aadfc40"
+  },
+  "candidate": "Fresh package installation from cleaned sources",
+  "equivalent": 19,
+  "fixture": "93bc67d818d96a193b008dbf61f6ea97fc62449bdc4db6d8dcdacc006f735e77",
+  "frozen_inputs_verified": 13,
+  "identical_bytes": 16,
+  "ignored_timing_only": {
+    "deterministic/run_manifest.json": [
+      "evaluation_seconds"
+    ],
+    "hybrid/judge_usage.json": [
+      "latency_ms",
+      "groups[].latency_ms"
+    ],
+    "hybrid/run_manifest.json": [
+      "evaluation_seconds"
+    ]
+  },
+  "pairs_per_mode": 50
+}

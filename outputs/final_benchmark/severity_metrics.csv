@@ -1,0 +1,13 @@
+provider,severity,support,detected,recall
+deterministic,CRITICAL,1,0,0.0
+deterministic,HIGH,25,6,0.24
+deterministic,MEDIUM,10,0,0.0
+deterministic,LOW,2,0,0.0
+gemini,CRITICAL,1,0,0.0
+gemini,HIGH,25,7,0.28
+gemini,MEDIUM,10,0,0.0
+gemini,LOW,2,0,0.0
+groq,CRITICAL,1,0,0.0
+groq,HIGH,25,6,0.24
+groq,MEDIUM,10,0,0.0
+groq,LOW,2,0,0.0

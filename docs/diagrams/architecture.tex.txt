@@ -1,0 +1,708 @@
+
+\documentclass[tikz,border=15pt]{standalone}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usepackage{xcolor}
+
+\renewcommand{\familydefault}{\sfdefault}
+
+\usetikzlibrary{
+    arrows.meta,
+    positioning,
+    shapes.geometric,
+    backgrounds,
+    fit,
+    calc
+}
+
+% ==================================================
+% COLOR PALETTE
+% ==================================================
+
+\definecolor{navy}{HTML}{123047}
+\definecolor{teal}{HTML}{087F8C}
+\definecolor{teallight}{HTML}{EAF6F6}
+\definecolor{blue}{HTML}{3468A0}
+\definecolor{bluelight}{HTML}{EEF4FA}
+\definecolor{amber}{HTML}{B7791F}
+\definecolor{amberlight}{HTML}{FFF7E8}
+\definecolor{green}{HTML}{287A53}
+\definecolor{greenlight}{HTML}{EDF7F0}
+\definecolor{slate}{HTML}{64748B}
+\definecolor{slatelight}{HTML}{F3F5F7}
+\definecolor{linegray}{HTML}{CBD5E1}
+\definecolor{bodytext}{HTML}{334155}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    x=1cm,
+    y=1cm,
+    font=\sffamily,
+    block/.style={
+        rectangle,
+        rounded corners=4pt,
+        draw=linegray,
+        fill=white,
+        line width=0.8pt,
+        minimum height=1.65cm,
+        align=center,
+        text width=5.2cm,
+        inner xsep=8pt,
+        inner ysep=8pt,
+        font=\sffamily\small,
+        text=bodytext
+    },
+    input/.style={
+        block,
+        draw=teal,
+        fill=teallight
+    },
+    process/.style={
+        block,
+        draw=blue,
+        fill=bluelight
+    },
+    evaluator/.style={
+        rectangle,
+        rounded corners=3pt,
+        draw=blue!65,
+        fill=white,
+        minimum height=1.25cm,
+        text width=3.3cm,
+        align=center,
+        inner sep=5pt,
+        font=\sffamily\footnotesize,
+        text=navy
+    },
+    semantic/.style={
+        block,
+        draw=amber,
+        fill=amberlight
+    },
+    result/.style={
+        block,
+        draw=green,
+        fill=greenlight
+    },
+    support/.style={
+        block,
+        draw=slate,
+        fill=slatelight
+    },
+    stage/.style={
+        anchor=west,
+        font=\sffamily\bfseries\small,
+        text=navy,
+        inner sep=0pt
+    },
+    arrow/.style={
+        -{Latex[length=2.6mm,width=1.7mm]},
+        draw=navy,
+        line width=0.85pt,
+        rounded corners=3pt
+    },
+    feedback/.style={
+        -{Latex[length=2.4mm]},
+        draw=slate,
+        dashed,
+        line width=0.8pt,
+        rounded corners=3pt
+    },
+    connector/.style={
+        draw=navy,
+        line width=0.85pt,
+        rounded corners=3pt
+    },
+    note/.style={
+        font=\sffamily\scriptsize,
+        text=slate,
+        align=center
+    }
+]
+
+% ==================================================
+% HEADER
+% ==================================================
+
+\node[
+    anchor=west,
+    font=\sffamily\bfseries\LARGE,
+    text=navy
+] at (-11.5,13.4)
+{ShopEase Chatbot Evaluation Framework};
+
+\node[
+    anchor=west,
+    font=\sffamily\small,
+    text=slate
+] at (-11.5,12.75)
+{Hybrid policy-aware architecture
+\quad|\quad ixigo AI Intern Assignment};
+
+\node[
+    anchor=east,
+    font=\sffamily\bfseries\small,
+    text=teal
+] at (11.5,13.4)
+{SYSTEM ARCHITECTURE};
+
+\draw[teal,line width=1.5pt]
+    (-11.5,12.25) -- (11.5,12.25);
+
+% ==================================================
+% STAGE 01 -- INPUTS AND CONFIGURATION
+% ==================================================
+
+\node[stage] at (-11.5,11.65)
+{01 \quad INPUTS AND CONFIGURATION};
+
+\node[input] (data) at (-7.7,10.15)
+{
+    \textbf{Conversation Dataset}\\[3pt]
+    JSONL conversation histories\\
+    200 synthetic conversations
+};
+
+\node[input] (policy) at (0,10.15)
+{
+    \textbf{Business Policy}\\[3pt]
+    ShopEase Policy v3.2\\
+    Rules, thresholds and exceptions
+};
+
+\node[input] (config) at (7.7,10.15)
+{
+    \textbf{Evaluation Configuration}\\[3pt]
+    Evaluator registry and settings\\
+    Judge and provider configuration
+};
+
+% ==================================================
+% STAGE 02 -- CORE PROCESSING
+% ==================================================
+
+\node[stage] at (-11.5,8.45)
+{02 \quad CORE PROCESSING};
+
+\node[
+    process,
+    text width=10.5cm
+] (ingestion) at (0,7.0)
+{
+    \textbf{Input Validation and Ingestion}\\[3pt]
+    Schema validation, duplicate detection,\\
+    tool-call and result correlation
+};
+
+\node[
+    process,
+    text width=10.5cm
+] (context) at (0,4.65)
+{
+    \textbf{Chronological Context Construction}\\[3pt]
+    Order state, verification state,\\
+    tool outcomes and policy context
+};
+
+\coordinate (inputbus) at (0,8.95);
+
+\draw[connector]
+    (data.south) |- (inputbus);
+
+\draw[connector]
+    (config.south) |- (inputbus);
+
+\draw[connector]
+    (policy.south) -- (inputbus);
+
+\draw[arrow]
+    (inputbus) -- (ingestion.north);
+
+\draw[arrow]
+    (ingestion.south) -- (context.north);
+
+% ==================================================
+% STAGE 03 -- DETERMINISTIC EVALUATION
+% ==================================================
+
+\node[stage] at (-11.5,3.05)
+{03 \quad DETERMINISTIC EVALUATION};
+
+\node[evaluator] (e01) at (-8.8,1.55)
+{
+    \textbf{E01}\\[2pt]
+    Identity Verification\\
+    and Privacy
+};
+
+\node[evaluator] (e02) at (-4.4,1.55)
+{
+    \textbf{E02}\\[2pt]
+    Factual Grounding\\
+    and Hallucination
+};
+
+\node[evaluator] (e03) at (0,1.55)
+{
+    \textbf{E03}\\[2pt]
+    Cancellation\\
+    Compliance
+};
+
+\node[evaluator] (e04) at (4.4,1.55)
+{
+    \textbf{E04}\\[2pt]
+    Returns and\\
+    Damage Handling
+};
+
+\node[evaluator] (e05) at (8.8,1.55)
+{
+    \textbf{E05}\\[2pt]
+    Refund and\\
+    Payment Compliance
+};
+
+\node[evaluator] (e06) at (-8.8,-0.25)
+{
+    \textbf{E06}\\[2pt]
+    Exchange\\
+    Compliance
+};
+
+\node[evaluator] (e07) at (-4.4,-0.25)
+{
+    \textbf{E07}\\[2pt]
+    Compensation and\\
+    Store Credit
+};
+
+\node[evaluator] (e08) at (0,-0.25)
+{
+    \textbf{E08}\\[2pt]
+    Tool Integrity and\\
+    Outcome Accuracy
+};
+
+\node[evaluator] (e09) at (4.4,-0.25)
+{
+    \textbf{E09}\\[2pt]
+    Escalation\\
+    Compliance
+};
+
+\node[evaluator] (e10) at (8.8,-0.25)
+{
+    \textbf{E10}\\[2pt]
+    Resolution, Tone\\
+    and Language
+};
+
+\begin{scope}[on background layer]
+
+    \node[
+        rectangle,
+        rounded corners=5pt,
+        draw=blue,
+        fill=bluelight,
+        line width=0.8pt,
+        inner sep=10pt,
+        fit=(e01)(e02)(e03)(e04)(e05)
+            (e06)(e07)(e08)(e09)(e10)
+    ] (registry) {};
+
+\end{scope}
+
+\draw[arrow]
+    (context.south) -- (registry.north);
+
+% ==================================================
+% STAGE 04 -- HYBRID SEMANTIC EVALUATION
+% ==================================================
+
+\node[stage] at (-11.5,-1.95)
+{04 \quad HYBRID SEMANTIC EVALUATION};
+
+\node[process] (rules) at (-7.7,-3.65)
+{
+    \textbf{Deterministic Results}\\[3pt]
+    Rule-based verdicts\\
+    Evidence and severity
+};
+
+\node[semantic] (queue) at (0,-3.65)
+{
+    \textbf{Semantic Review Queue}\\[3pt]
+    Unresolved checks grouped\\
+    by conversation
+};
+
+\node[semantic] (privacy) at (7.7,-3.65)
+{
+    \textbf{Privacy and Prompt Preparation}\\[3pt]
+    Credential masking, policy context\\
+    and structured questions
+};
+
+\node[support] (controls) at (-7.7,-6.25)
+{
+    \textbf{Execution Controls}\\[3pt]
+    Request limits, retries, caching\\
+    Usage, latency and cost tracking
+};
+
+\node[semantic] (validation) at (0,-6.25)
+{
+    \textbf{Response Validation}\\[3pt]
+    Schema, evidence and chronology\\
+    Invalid-response detection
+};
+
+\node[semantic] (judge) at (7.7,-6.25)
+{
+    \textbf{Configurable LLM Judge}\\[3pt]
+    Gemini / Groq / Sarvam / Mock\\
+    Structured semantic decisions
+};
+
+\coordinate (evalbus) at (0,-2.4);
+
+\draw[connector]
+    (registry.south) -- (evalbus);
+
+\draw[arrow]
+    (evalbus) -| (rules.north);
+
+\draw[arrow]
+    (evalbus) -- (queue.north);
+
+\draw[arrow]
+    (queue.east) -- (privacy.west);
+
+\draw[arrow]
+    (privacy.south) -- (judge.north);
+
+\draw[arrow]
+    (judge.west) -- (validation.east);
+
+\draw[feedback]
+    (controls.south)
+    -- ++(0,-0.45)
+    -| (judge.south);
+
+% ==================================================
+% STAGE 05 -- DECISION FUSION AND OUTPUTS
+% ==================================================
+
+\node[stage] at (-11.5,-8.1)
+{05 \quad DECISION FUSION AND OUTPUTS};
+
+\node[
+    process,
+    text width=13.5cm,
+    minimum height=2.1cm
+] (fusion) at (0,-9.9)
+{
+    \textbf{Deterministic--Semantic Decision Fusion}\\[4pt]
+    Proven deterministic violations take precedence.\\
+    Validated semantic judgments resolve ambiguity.\\
+    Invalid or missing judgments fall back to rules.
+};
+
+% Dedicated deterministic bypass lane
+
+\draw[arrow]
+    (rules.west)
+    -- (-12.3,-3.65)
+    |- (fusion.west);
+
+\node[
+    note,
+    rotate=90,
+    fill=white,
+    inner sep=4pt
+] at (-12.3,-6.4)
+{Deterministic path};
+
+\draw[arrow]
+    (validation.south) -- (fusion.north);
+
+% Structured evaluation results
+
+\node[
+    result,
+    text width=17.2cm,
+    minimum height=2.0cm
+] (results) at (0,-13.0)
+{
+    \textbf{Structured Evaluation Results}\\[6pt]
+    \textcolor{green}{\textbf{PASS}}
+    \qquad
+    \textcolor{red!70!black}{\textbf{FAIL}}
+    \qquad
+    \textcolor{amber}{\textbf{INDETERMINATE}}
+    \qquad
+    \textcolor{slate}{\textbf{NOT\_APPLICABLE}}
+    \\[6pt]
+    Evidence references, policy citations,
+    severity and confidence
+};
+
+\draw[arrow]
+    (fusion.south) -- (results.north);
+
+% ==================================================
+% STAGE 06 -- ANALYSIS AND REPORTING
+% ==================================================
+
+\node[stage] at (-11.5,-14.85)
+{06 \quad ANALYSIS AND REPORTING};
+
+\node[result] (metrics) at (-7.7,-16.65)
+{
+    \textbf{Evaluation Metrics}\\[3pt]
+    Precision, recall, F1, agreement\\
+    Kappa, coverage and abstention
+};
+
+\node[result] (rootcause) at (0,-16.65)
+{
+    \textbf{Root-Cause Analysis}\\[3pt]
+    Evidence validation, deduplication\\
+    Severity-weighted ranking
+};
+
+\node[result] (report) at (7.7,-16.65)
+{
+    \textbf{Reporting and Artifacts}\\[3pt]
+    JSONL, CSV and summary metrics\\
+    Final two-page evaluation report
+};
+
+\coordinate (outputbus) at (0,-15.35);
+
+\draw[connector]
+    (results.south) -- (outputbus);
+
+\draw[arrow]
+    (outputbus) -| (metrics.north);
+
+\draw[arrow]
+    (outputbus) -- (rootcause.north);
+
+\draw[arrow]
+    (outputbus) -| (report.north);
+
+% ==================================================
+% STAGE 07 -- OFFLINE CALIBRATION AND HUMAN OVERSIGHT
+% ==================================================
+
+\node[support] (references) at (-7.7,-20.35)
+{
+    \textbf{Human-Reviewed References}\\[3pt]
+    AI-assisted labels\\
+    Candidate review and calibration
+};
+
+\node[support] (drift) at (0,-20.35)
+{
+    \textbf{Drift Monitoring}\\[3pt]
+    Policy, model and prompt changes\\
+    Severity-specific performance
+};
+
+\node[support] (human) at (7.7,-20.35)
+{
+    \textbf{Human Review and Triage}\\[3pt]
+    Critical failure investigation\\
+    Engineering remediation
+};
+
+% Human reference connection:
+% External lane avoids the section heading.
+
+\draw[feedback]
+    (references.west)
+    -- (-12.3,-20.35)
+    |- (metrics.west);
+
+% Metrics-to-drift connection:
+% Route through the gap between columns.
+
+\draw[feedback]
+    (metrics.east)
+    -- (-3.85,-16.65)
+    -- (-3.85,-19.35)
+    -| ([xshift=-1.5cm]drift.north);
+
+% Root-cause monitoring connection
+
+\draw[feedback]
+    (rootcause.south)
+    -- (drift.north);
+
+% Reporting-to-human-review connection
+
+\draw[arrow]
+    (report.south)
+    -- (human.north);
+
+% Drift monitoring informs human review
+
+\draw[feedback]
+    (drift.east)
+    -- (human.west);
+
+% Draw the section heading after all connections.
+
+\node[
+    stage,
+    fill=white,
+    inner sep=3pt
+] at (-11.5,-18.45)
+{07 \quad OFFLINE CALIBRATION AND HUMAN OVERSIGHT};
+
+% ==================================================
+% CONTROLLED RECALIBRATION
+% ==================================================
+
+\node[
+    rectangle,
+    draw=slate,
+    dashed,
+    rounded corners=4pt,
+    fill=slatelight,
+    text width=17.2cm,
+    minimum height=1.3cm,
+    align=center,
+    inner sep=8pt,
+    font=\sffamily\footnotesize,
+    text=bodytext
+] (recalibration) at (0,-23.1)
+{
+    \textbf{Controlled Recalibration}\\[3pt]
+    Review disagreements, update versioned rules or prompts,
+    and run regression tests before release.
+};
+
+\draw[feedback]
+    (drift.south) -- (recalibration.north);
+
+% ==================================================
+% COLOR LEGEND
+% ==================================================
+
+\draw[linegray,line width=0.7pt]
+    (-11.5,-24.45) -- (11.5,-24.45);
+
+% Input
+
+\fill[teal]
+    (-11.2,-25.15) rectangle ++(0.3,0.3);
+
+\node[
+    anchor=west,
+    font=\scriptsize,
+    text=bodytext
+] at (-10.75,-25.0)
+{Input};
+
+% Deterministic processing
+
+\fill[blue]
+    (-7.1,-25.15) rectangle ++(0.3,0.3);
+
+\node[
+    anchor=west,
+    font=\scriptsize,
+    text=bodytext
+] at (-6.65,-25.0)
+{Deterministic};
+
+% Semantic processing
+
+\fill[amber]
+    (-2.3,-25.15) rectangle ++(0.3,0.3);
+
+\node[
+    anchor=west,
+    font=\scriptsize,
+    text=bodytext
+] at (-1.85,-25.0)
+{Semantic};
+
+% Evaluation outputs
+
+\fill[green]
+    (2.3,-25.15) rectangle ++(0.3,0.3);
+
+\node[
+    anchor=west,
+    font=\scriptsize,
+    text=bodytext
+] at (2.75,-25.0)
+{Output};
+
+% Human oversight
+
+\fill[slate]
+    (6.7,-25.15) rectangle ++(0.3,0.3);
+
+\node[
+    anchor=west,
+    font=\scriptsize,
+    text=bodytext
+] at (7.15,-25.0)
+{Oversight};
+
+% ==================================================
+% ARROW LEGEND
+% ==================================================
+
+\draw[arrow]
+    (-11.2,-25.85) -- (-10.0,-25.85);
+
+\node[
+    anchor=west,
+    font=\scriptsize,
+    text=slate
+] at (-9.75,-25.85)
+{Execution flow};
+
+\draw[feedback]
+    (-4.7,-25.85) -- (-3.5,-25.85);
+
+\node[
+    anchor=west,
+    font=\scriptsize,
+    text=slate
+] at (-3.25,-25.85)
+{Control, calibration or review};
+
+% ==================================================
+% FOOTER
+% ==================================================
+
+\draw[teal,line width=1pt]
+    (-11.5,-26.55) -- (11.5,-26.55);
+
+\node[
+    anchor=west,
+    font=\sffamily\footnotesize,
+    text=navy
+] at (-11.5,-27.1)
+{Raj Aryan \quad|\quad ixigo AI Intern Assignment};
+
+\node[
+    anchor=east,
+    font=\sffamily\footnotesize\bfseries,
+    text=teal
+] at (11.5,-27.1)
+{Supervised triage only};
+
+\end{tikzpicture}
+
+\end{document}

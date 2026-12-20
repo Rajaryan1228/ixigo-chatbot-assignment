@@ -1,0 +1,712 @@
+{
+  "outputs/final_analysis/check_pdf.py": [
+    "fitz",
+    "hashlib",
+    "json",
+    "pathlib"
+  ],
+  "outputs/final_analysis/report.py": [
+    "csv",
+    "json",
+    "pathlib",
+    "reportlab.lib.colors",
+    "reportlab.lib.pagesizes",
+    "reportlab.lib.utils",
+    "reportlab.pdfbase",
+    "reportlab.pdfbase.ttfonts",
+    "reportlab.pdfgen"
+  ],
+  "scripts/final_rankings.py": [
+    "collections",
+    "csv",
+    "hashlib",
+    "json",
+    "pathlib"
+  ],
+  "scripts/scoring.py": [
+    "collections"
+  ],
+  "scripts/smoke.py": [
+    "json",
+    "os",
+    "pathlib",
+    "subprocess",
+    "sys",
+    "tempfile"
+  ],
+  "scripts/verify_submission.py": [
+    "csv",
+    "hashlib",
+    "json",
+    "pathlib",
+    "re",
+    "scoring",
+    "shutil",
+    "subprocess",
+    "sys",
+    "tempfile"
+  ],
+  "src/shopease_eval/__init__.py": [],
+  "src/shopease_eval/alignment.py": [
+    "argparse",
+    "dotenv",
+    "fcntl",
+    "google",
+    "google.genai",
+    "json",
+    "msvcrt",
+    "os",
+    "pathlib",
+    "shopease_eval.judges.gemini",
+    "shopease_eval.privacy",
+    "shopease_eval.token_trial",
+    "time"
+  ],
+  "src/shopease_eval/alignment_metrics.py": [
+    "collections",
+    "csv",
+    "shopease_eval.alignment",
+    "shopease_eval.benchmark",
+    "shopease_eval.calibration",
+    "shopease_eval.token_wire",
+    "statistics"
+  ],
+  "src/shopease_eval/annotation.py": [
+    "argparse",
+    "collections",
+    "datetime",
+    "fcntl",
+    "hashlib",
+    "http.server",
+    "json",
+    "msvcrt",
+    "os",
+    "pathlib",
+    "pydantic",
+    "random",
+    "secrets",
+    "tempfile",
+    "typing",
+    "webbrowser"
+  ],
+  "src/shopease_eval/audit.py": [
+    "collections",
+    "shopease_eval.ingestion",
+    "statistics"
+  ],
+  "src/shopease_eval/benchmark.py": [
+    "argparse",
+    "collections",
+    "contextlib",
+    "datetime",
+    "decimal",
+    "fcntl",
+    "json",
+    "msvcrt",
+    "os",
+    "pathlib",
+    "random",
+    "shopease_eval.annotation",
+    "shopease_eval.calibration",
+    "shopease_eval.context",
+    "shopease_eval.ingestion",
+    "shopease_eval.judges",
+    "shopease_eval.judges.base",
+    "shopease_eval.judges.cache",
+    "shopease_eval.judges.fusion",
+    "shopease_eval.judges.gemini",
+    "shopease_eval.judges.prompts",
+    "shopease_eval.judges.runner",
+    "shopease_eval.judges.sarvam",
+    "shopease_eval.judges.validation",
+    "shopease_eval.runner",
+    "time"
+  ],
+  "src/shopease_eval/calibration.py": [
+    "collections",
+    "csv",
+    "json",
+    "math",
+    "random",
+    "shopease_eval.benchmark",
+    "shopease_eval.ingestion",
+    "statistics",
+    "unicodedata"
+  ],
+  "src/shopease_eval/cli.py": [
+    "argparse",
+    "collections",
+    "json",
+    "pathlib",
+    "re",
+    "shopease_eval.audit",
+    "shopease_eval.evaluators.registry",
+    "shopease_eval.ingestion",
+    "shopease_eval.inspection",
+    "shopease_eval.runner",
+    "sys"
+  ],
+  "src/shopease_eval/context.py": [
+    "collections",
+    "dataclasses",
+    "enum",
+    "re",
+    "shopease_eval.evidence",
+    "shopease_eval.policy",
+    "shopease_eval.schemas",
+    "shopease_eval.temporal",
+    "shopease_eval.tool_payloads"
+  ],
+  "src/shopease_eval/corrective.py": [
+    "argparse",
+    "collections",
+    "datetime",
+    "decimal",
+    "fcntl",
+    "json",
+    "msvcrt",
+    "os",
+    "pathlib",
+    "shopease_eval.benchmark",
+    "shopease_eval.corrective_reporting",
+    "shopease_eval.judges.fusion",
+    "shopease_eval.judges.schemas",
+    "shopease_eval.judges.validation",
+    "statistics",
+    "time"
+  ],
+  "src/shopease_eval/corrective_reporting.py": [
+    "collections",
+    "csv",
+    "shopease_eval.calibration",
+    "shopease_eval.corrective",
+    "statistics"
+  ],
+  "src/shopease_eval/dataset_design.py": [
+    "collections",
+    "csv",
+    "hashlib",
+    "json",
+    "pathlib",
+    "random",
+    "re",
+    "shopease_eval.context",
+    "shopease_eval.ingestion",
+    "shopease_eval.temporal",
+    "shopease_eval.tool_payloads"
+  ],
+  "src/shopease_eval/dataset_freeze.py": [
+    "csv",
+    "math",
+    "pathlib",
+    "shopease_eval.dataset_design",
+    "shopease_eval.token_trial",
+    "shopease_eval.token_wire",
+    "statistics"
+  ],
+  "src/shopease_eval/evaluation.py": [
+    "enum",
+    "pydantic",
+    "shopease_eval.policy",
+    "typing"
+  ],
+  "src/shopease_eval/evaluators/__init__.py": [],
+  "src/shopease_eval/evaluators/base.py": [
+    "dataclasses",
+    "functools",
+    "shopease_eval.context",
+    "shopease_eval.evaluation",
+    "shopease_eval.evidence",
+    "shopease_eval.privacy",
+    "shopease_eval.schemas",
+    "shopease_eval.tool_payloads"
+  ],
+  "src/shopease_eval/evaluators/cancellation.py": [
+    "shopease_eval.evaluators.base",
+    "shopease_eval.policy",
+    "shopease_eval.tool_payloads"
+  ],
+  "src/shopease_eval/evaluators/compensation.py": [
+    "pydantic",
+    "shopease_eval.evaluators.base",
+    "shopease_eval.evaluators.returns",
+    "shopease_eval.policy",
+    "shopease_eval.tool_payloads"
+  ],
+  "src/shopease_eval/evaluators/escalation.py": [
+    "shopease_eval.evaluators.base",
+    "shopease_eval.policy",
+    "shopease_eval.tool_payloads"
+  ],
+  "src/shopease_eval/evaluators/exchanges.py": [
+    "shopease_eval.evaluators.base",
+    "shopease_eval.policy",
+    "shopease_eval.tool_payloads"
+  ],
+  "src/shopease_eval/evaluators/grounding.py": [
+    "re",
+    "shopease_eval.evaluators.base"
+  ],
+  "src/shopease_eval/evaluators/quality.py": [
+    "shopease_eval.evaluators.base"
+  ],
+  "src/shopease_eval/evaluators/refunds.py": [
+    "pydantic",
+    "re",
+    "shopease_eval.evaluators.base",
+    "shopease_eval.evaluators.cancellation",
+    "shopease_eval.evaluators.returns",
+    "shopease_eval.policy",
+    "shopease_eval.tool_payloads"
+  ],
+  "src/shopease_eval/evaluators/registry.py": [
+    "shopease_eval.evaluators",
+    "shopease_eval.evaluators.cancellation",
+    "shopease_eval.evaluators.compensation",
+    "shopease_eval.evaluators.escalation",
+    "shopease_eval.evaluators.exchanges",
+    "shopease_eval.evaluators.grounding",
+    "shopease_eval.evaluators.quality",
+    "shopease_eval.evaluators.refunds",
+    "shopease_eval.evaluators.returns",
+    "shopease_eval.evaluators.tool_integrity",
+    "shopease_eval.evaluators.verification"
+  ],
+  "src/shopease_eval/evaluators/returns.py": [
+    "shopease_eval.evaluators.base",
+    "shopease_eval.policy"
+  ],
+  "src/shopease_eval/evaluators/tool_integrity.py": [
+    "pydantic",
+    "shopease_eval.evaluators.base",
+    "shopease_eval.tool_payloads"
+  ],
+  "src/shopease_eval/evaluators/verification.py": [
+    "shopease_eval.context",
+    "shopease_eval.evaluators.base"
+  ],
+  "src/shopease_eval/evidence.py": [
+    "dataclasses",
+    "datetime",
+    "enum",
+    "shopease_eval.schemas"
+  ],
+  "src/shopease_eval/groq_pilot.py": [
+    "argparse",
+    "dotenv",
+    "fcntl",
+    "json",
+    "msvcrt",
+    "os",
+    "pathlib",
+    "re",
+    "shopease_eval.benchmark",
+    "shopease_eval.calibration",
+    "shopease_eval.corrective",
+    "shopease_eval.judges.base",
+    "shopease_eval.judges.groq",
+    "shopease_eval.judges.privacy",
+    "shopease_eval.judges.schemas",
+    "time"
+  ],
+  "src/shopease_eval/ingestion.py": [
+    "dataclasses",
+    "hashlib",
+    "json",
+    "pathlib",
+    "pydantic",
+    "shopease_eval.schemas",
+    "typing"
+  ],
+  "src/shopease_eval/inspection.py": [
+    "collections",
+    "json",
+    "pathlib",
+    "shopease_eval.context",
+    "shopease_eval.ingestion",
+    "shopease_eval.policy",
+    "shopease_eval.privacy",
+    "shopease_eval.tool_payloads"
+  ],
+  "src/shopease_eval/judges/__init__.py": [],
+  "src/shopease_eval/judges/base.py": [
+    "dataclasses",
+    "pydantic",
+    "typing",
+    "urllib.parse"
+  ],
+  "src/shopease_eval/judges/cache.py": [
+    "hashlib",
+    "json",
+    "pathlib",
+    "shopease_eval.judges.base",
+    "shopease_eval.judges.privacy",
+    "shopease_eval.judges.schemas",
+    "shopease_eval.policy",
+    "tempfile"
+  ],
+  "src/shopease_eval/judges/fusion.py": [
+    "shopease_eval.evaluation",
+    "shopease_eval.judges.schemas"
+  ],
+  "src/shopease_eval/judges/gemini.py": [
+    "contextlib",
+    "dotenv",
+    "google",
+    "google.genai",
+    "google.genai.errors",
+    "httpx2",
+    "os",
+    "pathlib",
+    "shopease_eval.judges.base",
+    "shopease_eval.judges.schemas"
+  ],
+  "src/shopease_eval/judges/groq.py": [
+    "json",
+    "math",
+    "os",
+    "pydantic",
+    "re",
+    "shopease_eval.judges.base",
+    "shopease_eval.judges.openai_compatible",
+    "shopease_eval.judges.schemas",
+    "typing"
+  ],
+  "src/shopease_eval/judges/mock.py": [
+    "json",
+    "shopease_eval.judges.base"
+  ],
+  "src/shopease_eval/judges/openai_compatible.py": [
+    "json",
+    "os",
+    "shopease_eval.judges.base",
+    "urllib.error",
+    "urllib.request"
+  ],
+  "src/shopease_eval/judges/privacy.py": [
+    "collections",
+    "re",
+    "shopease_eval.context",
+    "shopease_eval.schemas",
+    "shopease_eval.tool_payloads"
+  ],
+  "src/shopease_eval/judges/prompts.py": [
+    "json",
+    "shopease_eval.evaluation",
+    "shopease_eval.judges.privacy",
+    "shopease_eval.judges.schemas",
+    "shopease_eval.policy",
+    "shopease_eval.privacy",
+    "shopease_eval.schemas"
+  ],
+  "src/shopease_eval/judges/runner.py": [
+    "concurrent.futures",
+    "dataclasses",
+    "decimal",
+    "json",
+    "os",
+    "pathlib",
+    "shopease_eval.evaluation",
+    "shopease_eval.judges",
+    "shopease_eval.judges.base",
+    "shopease_eval.judges.cache",
+    "shopease_eval.judges.fusion",
+    "shopease_eval.judges.gemini",
+    "shopease_eval.judges.mock",
+    "shopease_eval.judges.openai_compatible",
+    "shopease_eval.judges.privacy",
+    "shopease_eval.judges.prompts",
+    "shopease_eval.judges.sarvam",
+    "shopease_eval.judges.schemas",
+    "shopease_eval.judges.validation",
+    "shopease_eval.policy",
+    "threading",
+    "time"
+  ],
+  "src/shopease_eval/judges/sarvam.py": [
+    "email.utils",
+    "json",
+    "shopease_eval.judges.base",
+    "shopease_eval.judges.gemini",
+    "shopease_eval.judges.openai_compatible",
+    "shopease_eval.judges.schemas",
+    "time",
+    "urllib.error",
+    "urllib.request"
+  ],
+  "src/shopease_eval/judges/schemas.py": [
+    "pydantic",
+    "shopease_eval.evaluation",
+    "typing"
+  ],
+  "src/shopease_eval/judges/validation.py": [
+    "json",
+    "shopease_eval.evaluation",
+    "shopease_eval.ingestion",
+    "shopease_eval.judges.schemas",
+    "shopease_eval.privacy",
+    "shopease_eval.schemas"
+  ],
+  "src/shopease_eval/policy.py": [
+    "decimal",
+    "enum",
+    "hashlib",
+    "importlib.resources",
+    "json",
+    "re",
+    "shopease_eval.temporal"
+  ],
+  "src/shopease_eval/privacy.py": [
+    "dataclasses",
+    "hashlib",
+    "re",
+    "shopease_eval.evidence",
+    "shopease_eval.tool_payloads"
+  ],
+  "src/shopease_eval/reporting.py": [
+    "collections",
+    "csv",
+    "json",
+    "pathlib",
+    "shopease_eval.evaluation"
+  ],
+  "src/shopease_eval/root_cause.py": [
+    "argparse",
+    "collections",
+    "csv",
+    "dataclasses",
+    "hashlib",
+    "json",
+    "pathlib",
+    "re",
+    "shopease_eval.context",
+    "shopease_eval.evaluation",
+    "shopease_eval.evaluators.registry",
+    "shopease_eval.ingestion",
+    "shopease_eval.policy",
+    "shopease_eval.privacy",
+    "shopease_eval.taxonomy"
+  ],
+  "src/shopease_eval/runner.py": [
+    "argparse",
+    "platform",
+    "shopease_eval.context",
+    "shopease_eval.evaluation",
+    "shopease_eval.evaluators.base",
+    "shopease_eval.evaluators.registry",
+    "shopease_eval.ingestion",
+    "shopease_eval.judges.runner",
+    "shopease_eval.policy",
+    "shopease_eval.privacy",
+    "shopease_eval.reporting",
+    "time"
+  ],
+  "src/shopease_eval/schemas.py": [
+    "pydantic",
+    "typing"
+  ],
+  "src/shopease_eval/taxonomy.py": [
+    "dataclasses"
+  ],
+  "src/shopease_eval/temporal.py": [
+    "datetime"
+  ],
+  "src/shopease_eval/token_trial.py": [
+    "argparse",
+    "csv",
+    "dotenv",
+    "fcntl",
+    "google",
+    "google.genai",
+    "json",
+    "msvcrt",
+    "os",
+    "pathlib",
+    "pydantic",
+    "shopease_eval.benchmark",
+    "shopease_eval.groq_pilot",
+    "shopease_eval.judges.gemini",
+    "shopease_eval.judges.groq",
+    "shopease_eval.judges.privacy",
+    "shopease_eval.token_wire",
+    "time"
+  ],
+  "src/shopease_eval/token_wire.py": [
+    "copy",
+    "json",
+    "math",
+    "pathlib",
+    "shopease_eval.benchmark",
+    "shopease_eval.groq_pilot",
+    "shopease_eval.ingestion",
+    "shopease_eval.judges.groq",
+    "shopease_eval.judges.privacy",
+    "shopease_eval.judges.schemas",
+    "shopease_eval.policy"
+  ],
+  "src/shopease_eval/tool_payloads.py": [
+    "collections",
+    "datetime",
+    "decimal",
+    "pydantic",
+    "shopease_eval.schemas",
+    "typing"
+  ],
+  "tests/conftest.py": [
+    "json",
+    "pathlib",
+    "pytest"
+  ],
+  "tests/integration/test_baseline.py": [
+    "pathlib",
+    "pytest",
+    "shopease_eval.audit",
+    "shopease_eval.ingestion"
+  ],
+  "tests/integration/test_cli.py": [
+    "json",
+    "shopease_eval.cli",
+    "subprocess",
+    "sys"
+  ],
+  "tests/integration/test_context_dataset.py": [
+    "json",
+    "pathlib",
+    "pytest",
+    "shopease_eval.cli",
+    "shopease_eval.ingestion",
+    "shopease_eval.inspection"
+  ],
+  "tests/integration/test_evaluation.py": [
+    "csv",
+    "json",
+    "pathlib",
+    "pytest",
+    "shopease_eval.cli",
+    "shopease_eval.evaluators.registry"
+  ],
+  "tests/integration/test_hybrid.py": [
+    "json",
+    "pathlib",
+    "pytest",
+    "shopease_eval.cli",
+    "shopease_eval.judges.base",
+    "shopease_eval.judges.mock",
+    "shopease_eval.judges.openai_compatible"
+  ],
+  "tests/unit/test_annotation.py": [
+    "json",
+    "pathlib",
+    "pytest",
+    "shopease_eval.annotation"
+  ],
+  "tests/unit/test_audit.py": [
+    "shopease_eval.audit",
+    "shopease_eval.ingestion"
+  ],
+  "tests/unit/test_context.py": [
+    "pytest",
+    "shopease_eval.context",
+    "shopease_eval.inspection",
+    "shopease_eval.schemas"
+  ],
+  "tests/unit/test_evaluators.py": [
+    "datetime",
+    "pytest",
+    "shopease_eval.context",
+    "shopease_eval.evaluation",
+    "shopease_eval.evaluators.base",
+    "shopease_eval.evaluators.registry",
+    "shopease_eval.policy",
+    "shopease_eval.reporting",
+    "shopease_eval.runner",
+    "shopease_eval.schemas",
+    "shopease_eval.tool_payloads"
+  ],
+  "tests/unit/test_evidence.py": [
+    "shopease_eval.context",
+    "shopease_eval.schemas"
+  ],
+  "tests/unit/test_gemini.py": [
+    "google",
+    "httpx2",
+    "json",
+    "pathlib",
+    "pytest",
+    "shopease_eval.cli",
+    "shopease_eval.judges",
+    "shopease_eval.judges.base",
+    "shopease_eval.judges.gemini",
+    "shopease_eval.judges.mock",
+    "shopease_eval.judges.runner"
+  ],
+  "tests/unit/test_ingestion.py": [
+    "hashlib",
+    "pytest",
+    "shopease_eval.ingestion"
+  ],
+  "tests/unit/test_judges.py": [
+    "datetime",
+    "json",
+    "pytest",
+    "shopease_eval.context",
+    "shopease_eval.evaluation",
+    "shopease_eval.judges",
+    "shopease_eval.judges.base",
+    "shopease_eval.judges.cache",
+    "shopease_eval.judges.fusion",
+    "shopease_eval.judges.openai_compatible",
+    "shopease_eval.judges.privacy",
+    "shopease_eval.judges.prompts",
+    "shopease_eval.judges.runner",
+    "shopease_eval.judges.validation",
+    "shopease_eval.policy",
+    "shopease_eval.privacy",
+    "shopease_eval.runner",
+    "shopease_eval.schemas"
+  ],
+  "tests/unit/test_policy.py": [
+    "datetime",
+    "decimal",
+    "pytest",
+    "shopease_eval",
+    "shopease_eval.policy"
+  ],
+  "tests/unit/test_privacy.py": [
+    "json",
+    "pathlib",
+    "shopease_eval.context",
+    "shopease_eval.inspection",
+    "shopease_eval.judges.privacy",
+    "shopease_eval.privacy",
+    "shopease_eval.schemas"
+  ],
+  "tests/unit/test_root_cause.py": [
+    "json",
+    "pytest",
+    "shopease_eval",
+    "shopease_eval.context",
+    "shopease_eval.evaluation",
+    "shopease_eval.root_cause",
+    "shopease_eval.runner",
+    "shopease_eval.schemas"
+  ],
+  "tests/unit/test_schemas.py": [
+    "pydantic",
+    "pytest",
+    "shopease_eval.schemas"
+  ],
+  "tests/unit/test_temporal.py": [
+    "datetime",
+    "pytest",
+    "shopease_eval",
+    "shopease_eval.policy",
+    "shopease_eval.temporal"
+  ],
+  "tests/unit/test_tool_payloads.py": [
+    "pytest",
+    "shopease_eval.context",
+    "shopease_eval.schemas",
+    "shopease_eval.tool_payloads"
+  ]
+}

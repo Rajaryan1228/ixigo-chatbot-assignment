@@ -1,0 +1,2 @@
+subset,model,conversation_id,evaluator,severity,reference,prediction,outcome,scenario,source,semantic_fault,reference_indexes,predicted_indexes,finding_codes,reason
+calibration,gemini_D,conv_0002,E07,,PASS,FAIL,false_positive,Delayed delivery tracking or credit,accepted,,"[4, 5, 6]","[4, 5]",['E07_CREDIT'],hybrid_fail

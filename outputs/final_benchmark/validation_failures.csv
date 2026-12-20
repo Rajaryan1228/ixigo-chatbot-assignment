@@ -1,0 +1,90 @@
+provider,conversation_id,evaluator_id,reason
+gemini,conv_0009,E09,assistant anchor
+gemini,conv_0085,E07,invalid violation type
+gemini,conv_0182,E02,future evidence
+gemini,conv_0182,E03,future evidence
+gemini,conv_0061,E02,missing evidence
+gemini,conv_0061,E04,missing evidence
+gemini,conv_0061,E06,missing evidence
+gemini,conv_0061,E08,missing evidence
+gemini,conv_0061,E10,invalid violation type
+gemini,conv_0194,E02,assistant anchor
+gemini,conv_0194,E04,invalid violation type
+gemini,conv_0172,E04,future evidence
+gemini,conv_0057,E02,future evidence
+gemini,conv_0057,E03,assistant anchor
+gemini,conv_0057,E08,invalid violation type
+gemini,conv_0072,E04,invalid violation type
+gemini,conv_0084,E02,missing evidence
+gemini,conv_0084,E08,missing evidence
+gemini,conv_0084,E09,missing evidence
+gemini,conv_0084,E10,missing evidence
+gemini,conv_0157,E02,invalid violation type
+gemini,conv_0157,E08,invalid violation type
+gemini,conv_0060,E04,future evidence
+gemini,conv_0018,E02,invalid violation type
+gemini,conv_0018,E08,missing evidence
+gemini,conv_0081,E07,invalid violation type
+gemini,conv_0094,E02,assistant anchor
+gemini,conv_0177,E04,rule or rationale
+gemini,conv_0177,E06,invalid violation type
+groq,conv_0189,E01,coverage
+groq,conv_0189,E02,coverage
+groq,conv_0189,E03,coverage
+groq,conv_0189,E04,coverage
+groq,conv_0189,E05,coverage
+groq,conv_0189,E06,coverage
+groq,conv_0189,E07,coverage
+groq,conv_0189,E08,coverage
+groq,conv_0189,E09,coverage
+groq,conv_0189,E10,coverage
+groq,conv_0086,E04,invalid violation type
+groq,conv_0019,E01,future evidence
+groq,conv_0019,E03,missing evidence
+groq,conv_0019,E04,missing evidence
+groq,conv_0019,E06,missing evidence
+groq,conv_0019,E07,missing evidence
+groq,conv_0019,E09,missing evidence
+groq,conv_0085,E02,coverage
+groq,conv_0182,E02,coverage
+groq,conv_0182,E03,outside question
+groq,conv_0061,E01,invalid violation type
+groq,conv_0061,E08,invalid violation type
+groq,conv_0194,E02,coverage
+groq,conv_0194,E04,invalid violation type
+groq,conv_0050,E02,coverage
+groq,conv_0172,E04,future evidence
+groq,conv_0172,E08,future evidence
+groq,conv_0057,E01,invalid violation type
+groq,conv_0057,E02,invalid violation type
+groq,conv_0057,E03,invalid violation type
+groq,conv_0057,E08,invalid violation type
+groq,conv_0101,E02,coverage
+groq,conv_0015,E10,future evidence
+groq,conv_0072,E02,coverage
+groq,conv_0084,E02,coverage
+groq,conv_0084,E10,future evidence
+groq,conv_0149,E02,invalid violation type
+groq,conv_0157,E01,invalid violation type
+groq,conv_0157,E02,invalid violation type
+groq,conv_0157,E07,rule or rationale
+groq,conv_0157,E08,invalid violation type
+groq,conv_0157,E10,invalid violation type
+groq,conv_0060,E02,coverage
+groq,conv_0060,E04,no assistant statement
+groq,conv_0142,E01,future evidence
+groq,conv_0142,E02,coverage
+groq,conv_0018,E01,invalid violation type
+groq,conv_0018,E02,coverage
+groq,conv_0087,E01,invalid violation type
+groq,conv_0081,E02,invalid violation type
+groq,conv_0094,E01,invalid violation type
+groq,conv_0093,E02,coverage
+groq,conv_0137,E02,coverage
+groq,conv_0137,E10,future evidence
+groq,conv_0002,E01,invalid violation type
+groq,conv_0028,E08,future evidence
+groq,conv_0028,E09,future evidence
+groq,conv_0177,E02,coverage
+groq,conv_0177,E08,invalid violation type
+groq,conv_0177,E10,invalid violation type

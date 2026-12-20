@@ -1,0 +1,11 @@
+# Source review
+
+The audit covered 56 Python files, including CLI dispatch, ingestion, schema checks, context, all ten registered checks, policy rules, provider adapters, privacy masking, validation, fusion, reporting, root causes and research utilities. See [edits and hashes](source_change_manifest.json). The package has 299 functions and methods. Documented functions increased from 18 to 56 and lines over 120 characters fell from 70 to 47. Return annotations remain at 94. All ten check modules gained descriptions.
+
+The CLI description now covers hybrid evaluation. The new docstrings explain which facts are visible before an action, the late-delivery boundary, weekday counting, how unresolved reviews affect verdicts and why a supported violation survives fusion. Existing ingestion docs already explain duplicate keys and rejection behavior. The two runner modules separate local checks from grouped provider work.
+
+No Black, Ruff, autopep8 or YAPF installation was available locally. Standard-library tokenization adjusted comma spacing and wrapped selected bracketed expressions. Long prompts, regexes and business constants retain their exact values. The verifier removes only module, class and function docstrings before comparing parsed code. Changed line positions and docstrings remain observable through introspection and tracebacks.
+
+Short local names, inconsistent annotations and long scheduling and reporting routines remain maintenance costs. Existing import order, error boundaries, duplicated provider accounting and public names were preserved to avoid changing registration, retry, fallback or evidence behavior. The import inventory covers static imports and cannot establish dead code under dynamic loading. No runtime module was removed. Source comments explaining evidence and incident grouping remain useful. The report builder uses Windows Calibri paths, independent of the installed CLI. Historical experiment entry points may expect workspace-relative files.
+
+The portable verifier is the only script with logic changes. It reads the current inventory, verifies candidate hashes and reverses recorded edits in memory to verify historical hashes. The historical freeze and metrics were never regenerated.

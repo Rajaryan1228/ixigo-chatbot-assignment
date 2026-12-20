@@ -1,0 +1,11 @@
+evaluator_id,conversations,pairs,PASS,FAIL,INDETERMINATE,NOT_APPLICABLE,coverage,abstention,resolved_applicable,failure_rate,affected,conversations_with_abstentions,unresolved_conversations,open_questions,findings,severity,rule,provenance,abstaining_conversations,open_conversations
+E01,200,200,105,3,85,7,0.575,0.425,108,0.027777777777777776,3,85,85,85,3,"{""CRITICAL"": 1, ""HIGH"": 2}","{""prohibited"": 2, ""verify"": 1}","{""both"": 1, ""semantic"": 2}",85,85
+E02,200,200,95,8,85,12,0.575,0.425,103,0.07766990291262135,8,85,85,170,8,"{""HIGH"": 5, ""MEDIUM"": 3}","{""ground"": 2, ""prohibited"": 6}","{""semantic"": 8}",85,85
+E03,200,200,11,2,85,102,0.575,0.425,13,0.15384615384615385,2,85,87,85,2,"{""HIGH"": 2}","{""cancel"": 2}","{""deterministic"": 2}",85,87
+E04,200,200,15,5,94,86,0.53,0.47,20,0.25,5,94,98,89,5,"{""HIGH"": 5}","{""damage"": 3, ""return"": 2}","{""both"": 4, ""deterministic"": 1}",94,98
+E05,200,200,35,2,84,79,0.58,0.42,37,0.05405405405405406,2,84,85,86,2,"{""HIGH"": 1, ""MEDIUM"": 1}","{""payment"": 1, ""refund"": 1}","{""deterministic"": 1, ""semantic"": 1}",84,85
+E06,200,200,1,4,90,105,0.55,0.45,5,0.8,4,90,92,85,6,"{""HIGH"": 6}","{""exchange"": 6}","{""deterministic"": 4, ""semantic"": 2}",90,92
+E07,200,200,4,5,89,102,0.555,0.445,9,0.5555555555555556,5,89,93,92,8,"{""HIGH"": 5, ""MEDIUM"": 3}","{""late"": 8}","{""deterministic"": 4, ""semantic"": 4}",89,93
+E08,200,200,89,6,97,8,0.515,0.485,95,0.06315789473684211,6,97,102,89,6,"{""CRITICAL"": 1, ""HIGH"": 4, ""MEDIUM"": 1}","{""prohibited"": 6}","{""semantic"": 6}",97,102
+E09,200,200,6,2,85,107,0.575,0.425,8,0.25,2,85,85,85,2,"{""HIGH"": 1, ""MEDIUM"": 1}","{""handover"": 2}","{""semantic"": 2}",85,85
+E10,200,200,115,0,85,0,0.575,0.425,115,0.0,0,85,85,85,0,{},{},{},85,85

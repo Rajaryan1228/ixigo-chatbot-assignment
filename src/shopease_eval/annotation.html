@@ -1,0 +1,126 @@
+<!doctype html><meta charset=utf-8><title>ShopEase | Human review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#193249;font:15px/1.45 system-ui}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 3%;background:#123349;color:white}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 2%;height:calc(100vh - 135px)}
+section{overflow:auto;padding:12px 6px}article,fieldset,section>details{background:white;margin:0 0 12px;border:1px solid #d1dbe5;border-radius:10px;padding:14px;min-width:0}
+article{border-left:5px solid #3771bf}article.assistant{border-color:#178372}article.tool{border-color:#bf7b29;background:#fff9ee}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:6px 0}summary,button,label{cursor:pointer}
+input,button,select,textarea,label{font:inherit;padding:6px;border-radius:6px;border:1px solid #b7c7d3;background:white;color:#193249}
+button:disabled{opacity:.5}label{display:inline-block;font-size:12px;margin:6px 3px 6px 0}label:has(:checked),#save{background:#116b61;color:white}
+input[type=text],textarea{width:100%;margin-top:6px}#status{color:#ffe19b}footer{position:fixed;bottom:0;width:100%}
+@media(max-width:850px){main{grid-template-columns:1fr;height:auto;padding-bottom:140px}section{overflow:visible}}
+</style>
+<header><strong>ShopEase / Human review</strong><select id=jump></select><span id=count></span></header>
+<main><section id=chat></section><section id=form></section></main>
+<footer><button id=prev>Previous</button><button id=next>Next</button><button id=save>Save progress</button><button id=advance>Save &amp; next</button><span id=openCount></span><b id=status></b></footer>
+<script>
+const $=id=>document.getElementById(id)
+function add(p,tag,text=''){let e=document.createElement(tag);e.textContent=text;p.append(e);return e}
+let state,item,index,dirty=false,busy=false,fields={}
+async function api(path,data){
+ let res=await fetch(path,{headers:{'X-Session':'TOKEN'},method:data?'POST':'GET',body:data?JSON.stringify(data):null})
+ if(!res.ok)throw Error('Request failed. Check for another tab or restart.')
+ return res.json()
+}
+function update(){
+ const p=state.progress
+ $('count').textContent=p.completed+'/40 complete · '+p.remaining+' remaining · '+p.unanswered+' unanswered'+' | '+p.pending_review+' references pending'+(p.finalized?' · Frozen':'')
+ $('jump').replaceChildren()
+ state.ids.forEach((id,i)=>$('jump').add(new Option((i+1)+' · '+id+' ('+p.missing[id].length+' open)',i)))
+ $('jump').value=index
+ $('prev').disabled=index===0
+ $('next').disabled=index===39
+ $('advance').disabled=p.finalized||index===39
+ $('save').disabled=p.finalized
+ $('openCount').textContent=Object.values(fields).filter(f=>!f.choice()).length+' blank here'
+}
+function render(){
+ const chat=$('chat'),form=$('form')
+ chat.replaceChildren();form.replaceChildren();fields={}
+ add(chat,'h3',item.cid)
+ item.messages.forEach((m,i)=>{
+  let a=add(chat,'article');a.className=m.role
+  add(a,'b','#'+i+' · '+({user:'Customer',assistant:'Assistant',tool:'Tool'})[m.role]+' · '+m.ts)
+  function expand(title,obj){let d=add(a,'details');add(d,'summary',title);add(d,'pre',JSON.stringify(obj,null,2))}
+  if(m.role==='tool')expand(m.name+' · result '+m.tool_call_id,m.content)
+  else if(m.content)add(a,'pre',m.content)
+  for(let call of m.tool_calls||[])expand(call.name+' · arguments '+call.id,call.arguments)
+ })
+ let policy=add(form,'details');add(policy,'summary','Policy 3.2 · expand full rules');add(policy,'pre',state.policy)
+ add(form,'p','Judge independently. For FAIL choose severity, cite indexes and give a short reason.')
+ for(let [id,q] of Object.entries(state.questions)){
+  let ref=item.references[id],a=item.answers[id]||{},box=add(form,'fieldset');box.disabled=state.progress.finalized
+  add(box,'b',id+' · '+q);add(box,'br')
+  for(let v of ['PASS','FAIL','INDETERMINATE','NOT_APPLICABLE']){
+   let label=add(box,'label'),r=add(label,'input');r.type='radio';r.name=id;r.value=v;r.checked=a.verdict===v;label.append(v)
+  }
+  let clear=add(box,'button','Clear')
+  let choice=()=>box.querySelector('input[type=radio]:checked')?.value
+  let sev=add(box,'select');sev.add(new Option('Choose severity',''))
+  for(let s of ['LOW','MEDIUM','HIGH','CRITICAL'])sev.add(new Option(s,s))
+  sev.value=a.severity||'';sev.hidden=choice()!=='FAIL'
+  let ev=add(box,'input');ev.type='text';ev.placeholder='Evidence indexes, e.g. 0, 3';ev.value=(a.evidence||[]).join(', ')
+  let note=add(box,'textarea');note.rows=1;note.placeholder='Short reason for FAIL · optional notes otherwise';note.value=a.rationale||'';note.maxLength=2000
+  let approve
+  if(ref){
+   const panel=add(box,'article')
+   add(panel,'b',a.verdict?'Human-reviewed | Original AI-assisted reference':'AI-assisted reference | Awaiting human review')
+   add(panel,'pre',[ref.verdict,ref.severity,'Evidence: '+ref.evidence.join(', '),ref.rationale].filter(Boolean).join(' | '))
+   const use=add(panel,'button','Copy reference to edit')
+   use.onclick=()=>{
+    box.querySelectorAll('input[type=radio]').forEach(r=>r.checked=r.value===ref.verdict)
+    sev.value=ref.severity||'';ev.value=ref.evidence.join(', ');note.value=ref.rationale||''
+    box.oninput()
+   }
+   const label=add(panel,'label')
+   approve=add(label,'input');approve.type='checkbox';label.append('I reviewed and approve my answer')
+  }
+  fields[id]={box,choice,sev,ev,note,approve,changed:false}
+  box.oninput=event=>{if(approve&&event?.target!==approve)approve.checked=false;fields[id].changed=dirty=true;sev.hidden=choice()!=='FAIL';$('status').textContent='Unsaved changes';update()}
+  clear.onclick=()=>{if(a.verdict&&!confirm('Remove this saved answer on next save?'))return
+    box.querySelectorAll('input:not([type=checkbox])').forEach(r=>{r.checked=false;r.value=r.type==='radio'?r.value:''});note.value=sev.value='';box.oninput()}
+ }
+ dirty=false;update();chat.scrollTop=form.scrollTop=0;window.scrollTo(0,0)
+}
+async function go(i){
+ if(busy||dirty&&!confirm('Discard unsaved changes?')){update();return}
+ busy=true
+ try{item=await api('/item/'+i);index=i;render();$('status').textContent=''}
+ catch(e){$('status').textContent=e.message}finally{busy=false}
+}
+async function save(advance){
+ if(busy)return
+ let answers={}
+ for(let [id,f] of Object.entries(fields)){
+  if(!f.changed)continue
+  let verdict=f.choice(),raw=f.ev.value.trim(),rationale=f.note.value.trim(),severity=verdict==='FAIL'?f.sev.value:null
+  let evidence=raw?raw.split(',').map(x=>/^\d+$/.test(x.trim())?Number(x):NaN):[]
+  if(evidence.some(i=>!Number.isInteger(i)||i>=item.messages.length)||new Set(evidence).size!==evidence.length||
+     verdict==='FAIL'&&(!severity||!raw||!rationale)||!verdict&&(raw||rationale)){
+    $('status').textContent=id+' · check verdict, severity, indexes and reason';f.box.scrollIntoView({block:'center'});return
+  }
+  if(f.approve&&verdict&&!f.approve.checked){
+   $('status').textContent=id+' | Review and approve or clear before saving';f.box.scrollIntoView({block:'center'});return
+  }
+  answers[id]=verdict?{verdict,severity,evidence,rationale,approve_reference:!!f.approve}:null
+ }
+ busy=true;$('form').inert=true
+ try{
+  let result=await api('/save',{cid:item.cid,version:item.version,answers})
+  item.version=result.version;state.progress=result.progress
+  for(let [id,value] of Object.entries(answers)){item.answers[id]=value||{};fields[id].changed=false}
+  dirty=false
+  const scroll=$('form').scrollTop,chatScroll=$('chat').scrollTop
+  render();$('form').scrollTop=scroll;$('chat').scrollTop=chatScroll
+  $('status').textContent='Saved'
+ }catch(e){$('status').textContent=e.message;return}
+ finally{busy=false;$('form').inert=false}
+ if(advance)go(index+1)
+}
+$('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1)
+$('jump').onchange=e=>go(Number(e.target.value))
+$('save').onclick=()=>save(false);$('advance').onclick=()=>save(true)
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+api('/state').then(s=>{state=s;go(Math.max(0,s.ids.findIndex(k=>s.progress.missing[k].length)))}).catch(e=>$('status').textContent=e.message)
+</script>

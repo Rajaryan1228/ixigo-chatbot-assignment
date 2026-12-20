@@ -1,0 +1,21 @@
+{
+  "provider": "mock",
+  "model": "offline-mock",
+  "base_url": null,
+  "api_key_env": "SHOPEASE_JUDGE_KEY",
+  "timeout": 30,
+  "max_output_tokens": 4096,
+  "max_prompt_bytes": 65536,
+  "retry_limit": 2,
+  "concurrency": 1,
+  "prompt_version": "v1",
+  "max_requests": 200,
+  "input_price_per_million": null,
+  "output_price_per_million": null,
+  "max_budget": null,
+  "token_parameter": "max_completion_tokens",
+  "json_mode": true,
+  "temperature": null,
+  "seed": null,
+  "cache": false
+}

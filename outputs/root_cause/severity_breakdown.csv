@@ -1,0 +1,5 @@
+severity,findings,unique_conversations
+CRITICAL,2,2
+HIGH,31,22
+MEDIUM,9,7
+LOW,0,0

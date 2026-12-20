@@ -1,0 +1,48 @@
+{
+  "added": 0,
+  "after": {
+    "branch": "main",
+    "complete_snapshot_sha256": "9c7229fb52707fd2ba94390f4f2c21416d4c20653bf412359e56828f4ad4ff67",
+    "directories": 3341,
+    "file_map_sha256": "f9c38e39d80fbecae23de426037a4f10659264ea54a64cebbacb760e4d20bd4f",
+    "files": 28523,
+    "frozen_map_sha256": "21e4572f68c7d2a6650ebbbf1623c7db1cf21473cefd72ce4604ed7487ce3dd0",
+    "frozen_records": 13,
+    "git_metadata_files": 250,
+    "git_metadata_sha256": "75a735c5847afe8e5b84dc8968be400a31dbd11d338b2320323d139f1974c44c",
+    "head": "e5998f35f138f3f65d22d1c5f1da089c94335ab3",
+    "inputs": {
+      "BRIEF.md": "b105c21f3ebddd98068cde2988945ac09a8dcc65aab8a7715aa4873ba81f0e14",
+      "conversations.jsonl": "f69c9becf2f2249a4b7bb7c50c9b8949bc1bc3b6d0d2a6f2ef670b0b60aa5439",
+      "policy.md": "99f2a3843fc83186b0be6e215732fd2b0d1303b76fceced954c8a9f756690247"
+    },
+    "status_sha256": "99d48ac1429a6f2069fd446f81fd664c729c2846c51fa24535b1cfbef62e6da5",
+    "tracked": 102,
+    "untracked_nonignored": 293
+  },
+  "before": {
+    "branch": "main",
+    "complete_snapshot_sha256": "9c7229fb52707fd2ba94390f4f2c21416d4c20653bf412359e56828f4ad4ff67",
+    "directories": 3341,
+    "file_map_sha256": "f9c38e39d80fbecae23de426037a4f10659264ea54a64cebbacb760e4d20bd4f",
+    "files": 28523,
+    "frozen_map_sha256": "21e4572f68c7d2a6650ebbbf1623c7db1cf21473cefd72ce4604ed7487ce3dd0",
+    "frozen_records": 13,
+    "git_metadata_files": 250,
+    "git_metadata_sha256": "75a735c5847afe8e5b84dc8968be400a31dbd11d338b2320323d139f1974c44c",
+    "head": "e5998f35f138f3f65d22d1c5f1da089c94335ab3",
+    "inputs": {
+      "BRIEF.md": "b105c21f3ebddd98068cde2988945ac09a8dcc65aab8a7715aa4873ba81f0e14",
+      "conversations.jsonl": "f69c9becf2f2249a4b7bb7c50c9b8949bc1bc3b6d0d2a6f2ef670b0b60aa5439",
+      "policy.md": "99f2a3843fc83186b0be6e215732fd2b0d1303b76fceced954c8a9f756690247"
+    },
+    "status_sha256": "99d48ac1429a6f2069fd446f81fd664c729c2846c51fa24535b1cfbef62e6da5",
+    "tracked": 102,
+    "untracked_nonignored": 293
+  },
+  "inaccessible": [],
+  "limits": "An initial status query ran before the brief finished loading without the explicit no-optional-locks flag. Comparison covers the formal pre-copy snapshot through post-validation, not prior state, transient changes, ACLs or access times. Raw snapshots withheld from distribution.",
+  "method": "Compared full independent snapshots outside the project. Recursive SHA-256 of all file contents including Git, ignored outputs and environments. Git --no-optional-locks for status with full untracked inventory, branch, HEAD and ls-files. Process-only safe.directory for this repository. No persistent Git config change.",
+  "modified": 0,
+  "removed": 0
+}

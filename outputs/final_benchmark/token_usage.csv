@@ -1,0 +1,4 @@
+provider,input_tokens,output_tokens,reasoning_tokens,total_tokens,missing_usage,correct_per_1k,detected_per_1k
+deterministic,,,,,0,,
+gemini,69506,32966,,102472,0,2.1176516511827623,0.06831134358654072
+groq,75994,77863,59944,153857,0,1.306407898243174,0.038997250693826084

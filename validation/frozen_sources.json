@@ -1,0 +1,15 @@
+{
+  "outputs/extended_evaluation/deterministic_80_predictions.jsonl": "96b2f791fb49d3a1e71b35f2b16c67a71c3b05a2d537a5007ae309aae868d95c",
+  "outputs/extended_evaluation/extended_predictions.jsonl": "8e588e551d0fbbe7d91e38a9f698033301df7b2cc0f010cada774eaf28226ea2",
+  "outputs/extended_evaluation/final_80_predictions.jsonl": "02bb7ad24048c8e0d3e140085ed0fdf0b602c0e8d580dd19720e096be6e91d5b",
+  "outputs/final_benchmark/deterministic_predictions.jsonl": "17a2631cdde962d31a2e5b0e9da14ec15e07f825937e805b80518217b95ab0dd",
+  "outputs/final_benchmark/gemini_predictions.jsonl": "5e5a7c074863f58917ee1f7842d00ee643b79f49d13b83654132039ac1745907",
+  "outputs/final_benchmark/groq_predictions.jsonl": "52935386b3c413dd7ad2217ee8548ebb32121fd0ddef08992cef7fa2b4481577",
+  "outputs/final_references/calibration_reference_labels.jsonl": "8b027eaaaaaf88d38feb476097837bf8fdda762c1db55ea342559ac8d888b0de",
+  "outputs/final_references/challenge_reference_labels.jsonl": "679fbebd934de872071c868b1729970b16ccf25a48485d17a46d91509666e562",
+  "outputs/final_references/extended_human_labels.jsonl": "e964e1eb3fb67a340c434f68249454d653692b15a955bbf2668e1080e873c88e",
+  "outputs/final_references/final_reference_labels.jsonl": "c62c582a7a0375ff76a57ce64b4b834f6685d378314228b8886062c126114e1b",
+  "outputs/final_references/reference_manifest.json": "0214da3ae7d2058a6b04790787b69a29bc182924390c76e4a7f9ab9f7e07e56c",
+  "outputs/final_references/representative_reference_labels.jsonl": "05390038e2881bf7b03694770be25f83d3baa5b214a16871599e4daf664bdf21",
+  "policy.md": "99f2a3843fc83186b0be6e215732fd2b0d1303b76fceced954c8a9f756690247"
+}

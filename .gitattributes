@@ -1,0 +1,4 @@
+# Keep every inventory entry byte-stable across platforms.
+* -text
+*.pdf binary
+*.png binary

@@ -1,0 +1,190 @@
+{
+  "gemini": {
+    "pilot": {
+      "coverage": 0.6666666666666666,
+      "events_with_evidence": 22,
+      "evidence_errors": 6,
+      "expected": 30,
+      "faults": {
+        "applicability": 4,
+        "future evidence": 6
+      },
+      "full": 0,
+      "groups": 3,
+      "invalid": 10,
+      "missing": 0,
+      "partial": 3,
+      "per_evaluator": {
+        "E01": {
+          "errors": {
+            "applicability": 1,
+            "future evidence": 1
+          },
+          "valid": 1
+        },
+        "E02": {
+          "errors": {
+            "applicability": 1
+          },
+          "valid": 2
+        },
+        "E03": {
+          "errors": {},
+          "valid": 3
+        },
+        "E04": {
+          "errors": {
+            "future evidence": 1
+          },
+          "valid": 2
+        },
+        "E05": {
+          "errors": {
+            "future evidence": 1
+          },
+          "valid": 2
+        },
+        "E06": {
+          "errors": {
+            "future evidence": 1
+          },
+          "valid": 2
+        },
+        "E07": {
+          "errors": {},
+          "valid": 3
+        },
+        "E08": {
+          "errors": {
+            "applicability": 1
+          },
+          "valid": 2
+        },
+        "E09": {
+          "errors": {},
+          "valid": 3
+        },
+        "E10": {
+          "errors": {
+            "applicability": 1,
+            "future evidence": 2
+          },
+          "valid": 0
+        }
+      },
+      "rejected": 0,
+      "truncated": 0,
+      "unavailable": 0,
+      "unexpected": 0,
+      "valid": 20,
+      "valid_rate": 0.6666666666666666,
+      "validated_events": 22
+    }
+  },
+  "sarvam": {
+    "pilot": {
+      "coverage": 0.13333333333333333,
+      "events_with_evidence": 4,
+      "evidence_errors": 3,
+      "expected": 30,
+      "faults": {
+        "coverage": 1,
+        "missing": 10,
+        "missing evidence": 2,
+        "repeated evidence": 1,
+        "severity": 2,
+        "unavailable": 10
+      },
+      "full": 0,
+      "groups": 3,
+      "invalid": 6,
+      "missing": 10,
+      "partial": 1,
+      "per_evaluator": {
+        "E01": {
+          "errors": {
+            "coverage": 1,
+            "missing": 1,
+            "unavailable": 1
+          },
+          "valid": 0
+        },
+        "E02": {
+          "errors": {
+            "missing": 1,
+            "severity": 1,
+            "unavailable": 1
+          },
+          "valid": 0
+        },
+        "E03": {
+          "errors": {
+            "missing": 1,
+            "unavailable": 1
+          },
+          "valid": 1
+        },
+        "E04": {
+          "errors": {
+            "missing": 1,
+            "unavailable": 1
+          },
+          "valid": 1
+        },
+        "E05": {
+          "errors": {
+            "missing": 1,
+            "unavailable": 1
+          },
+          "valid": 1
+        },
+        "E06": {
+          "errors": {
+            "missing": 1,
+            "missing evidence": 1,
+            "unavailable": 1
+          },
+          "valid": 0
+        },
+        "E07": {
+          "errors": {
+            "missing": 1,
+            "severity": 1,
+            "unavailable": 1
+          },
+          "valid": 0
+        },
+        "E08": {
+          "errors": {
+            "missing": 1,
+            "repeated evidence": 1,
+            "unavailable": 1
+          },
+          "valid": 0
+        },
+        "E09": {
+          "errors": {
+            "missing": 1,
+            "missing evidence": 1,
+            "unavailable": 1
+          },
+          "valid": 0
+        },
+        "E10": {
+          "errors": {
+            "missing": 1,
+            "unavailable": 1
+          },
+          "valid": 1
+        }
+      },
+      "rejected": 2,
+      "truncated": 1,
+      "unavailable": 10,
+      "unexpected": 97,
+      "valid": 4,
+      "valid_rate": 0.13333333333333333,
+      "validated_events": 4
+    }
+  }
+}

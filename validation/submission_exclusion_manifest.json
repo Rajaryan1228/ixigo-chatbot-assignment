@@ -1,0 +1,60 @@
+[
+  {
+    "path": "outputs/final_benchmark/frozen_configuration_manifest.json",
+    "preserved": "submission_staging/outputs/final_benchmark/frozen_configuration_manifest.json",
+    "reason": "Byte duplicate of outputs/final_dataset_design/configuration_freeze_manifest.json. No reader in the supplied workflow. Other model_comparison writers target separate experiments.",
+    "sha256": "af42c2b4d6b5bfe97559dbd757ee400fed726e333e49fa918aafce8d7714b41b"
+  },
+  {
+    "path": "outputs/extended_evaluation/model_comparison.csv",
+    "preserved": "submission_staging/outputs/extended_evaluation/model_comparison.csv",
+    "reason": "Byte duplicate of outputs/extended_evaluation/subset_metrics.csv. No reader in the supplied workflow. Other model_comparison writers target separate experiments.",
+    "sha256": "3f3280650d4af1b373fb9fd83a98dee1cb79e5e89e46554529bb7f96ad6cf5db"
+  },
+  {
+    "path": "validation/blockers.md",
+    "preserved": "submission_staging/validation/blockers.md",
+    "reason": "Superseded staging evidence. Replaced by current validation and inventory.",
+    "sha256": "bfaff00ec24e441145b7788c08306d1b422fff0f645a646ba39bd0b12ac73717"
+  },
+  {
+    "path": "validation/clean_install.md",
+    "preserved": "submission_staging/validation/clean_install.md",
+    "reason": "Superseded staging evidence. Replaced by current validation and inventory.",
+    "sha256": "e5f380eaa68c04aab90b3171217d53788474306ef72e301f7f6b8d1b37a90f72"
+  },
+  {
+    "path": "validation/inventory.md",
+    "preserved": "submission_staging/validation/inventory.md",
+    "reason": "Superseded staging evidence. Replaced by current validation and inventory.",
+    "sha256": "d2faba0c9635edeca0d0ba3904996a9b80e4467ab7140878f4cf98104a2e8bd1"
+  },
+  {
+    "path": "validation/offline_tests.md",
+    "preserved": "submission_staging/validation/offline_tests.md",
+    "reason": "Superseded staging evidence. Replaced by current validation and inventory.",
+    "sha256": "71a01025d6665676a02e85f170cd6a6ac64324a4e23ddb28d7a03ea807322e3a"
+  },
+  {
+    "path": "validation/security_scan_report.json",
+    "preserved": "submission_staging/validation/security_scan_report.json",
+    "reason": "Superseded staging evidence. Replaced by current validation and inventory.",
+    "sha256": "b61f596dd10a1808b772bd926c8564285cd0813e6c1289944f8e8eda5677264b"
+  },
+  {
+    "path": "submission_inventory.json",
+    "preserved": "submission_candidate/submission_inventory.json",
+    "reason": "Current inventory moved to validation with exact-set enforcement.",
+    "sha256": "dca1171ede3bfdeef39b5417be2a2c34fad5170a0dbdf7f1024c1c759dda9d51"
+  },
+  {
+    "path": "validation/remaining_blockers.md",
+    "preserved": "submission_candidate/validation/remaining_blockers.md",
+    "reason": "Replaced by M9 readiness matrix.",
+    "sha256": "114ba6fc3baa4c8ce58381d943f3d6ddbcae55e3dfa5d049833c15f670b808fc"
+  },
+  {
+    "path": "ai_chats/",
+    "reason": "Private records excluded from GitHub by owner request. No executable dependency."
+  }
+]

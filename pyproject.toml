@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shopease-eval"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["pydantic==2.12.5", "google-genai==3.12.0", "python-dotenv==1.2.4"]
+
+[project.optional-dependencies]
+test = ["pytest==9.0.2"]
+
+[project.scripts]
+shopease-eval = "shopease_eval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+shopease_eval = ["policy_v*.json", "annotation.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,7 @@
+# Semantic review
+
+Use the mock example for offline checks. The hybrid runner groups unresolved questions per conversation, transforms contact information, validates response structure and checks evidence indexes. Provider errors and invalid evidence leave deterministic decisions available. Inspect the [reliability table](../outputs/extended_evaluation/semantic_reliability.csv) separately from accuracy.
+
+For a separately approved live study, use a private environment variable named GEMINI_API_KEY for Gemini or GROQ_API_KEY for Groq. Keep credentials out of configs, commands, reports and archives. The blank template is for local setup only. The generic [Gemini example](../configs/gemini.example.json) illustrates adapter fields and uses a historical model. Configure a separately verified model ID, explicit request, retry and cost limits, and confirm data permissions, quota and billing before enabling any network activity. Groq uses its OpenAI-compatible endpoint, provider openai_compatible and key variable GROQ_API_KEY.
+
+The generic CLI examples do not replay the frozen experiment. Read the [frozen settings](../outputs/final_dataset_design/configuration_freeze_manifest.json) and [selection evidence](../outputs/model_selection/final_model_selection.md). The comparison used gemini-3.5-flash-lite D and openai/gpt-oss-120b D with medium reasoning for Groq and a 4,096-token output ceiling for both. No human reference is provided to the judge.

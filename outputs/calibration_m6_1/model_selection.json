@@ -1,0 +1,86 @@
+{
+  "completed_ids": [
+    "conv_0134",
+    "conv_0148",
+    "conv_0035"
+  ],
+  "continuation": false,
+  "gate": "Each provider needs >=50% valid evaluator decisions and >=2 groups with accepted decisions",
+  "original_heldout": {
+    "currency": "USD",
+    "deployment": "Triage only. Human review of severe-risk cases, abstentions and disputed verdicts.",
+    "fallback": "deterministic flags plus manual review",
+    "hypothetical_requests": 200,
+    "model": "gemini-3.5-flash-lite",
+    "preferred": "gemini",
+    "projected_charge": 0,
+    "provider_scenarios": {
+      "gemini": {
+        "currency": "USD",
+        "estimated_charge": 0.0,
+        "requests": 200
+      },
+      "sarvam": {
+        "currency": "INR",
+        "estimated_charge": 20.522266666666667,
+        "requests": 200
+      }
+    },
+    "restricted": true,
+    "score_order": {
+      "deterministic": [
+        0.0,
+        0.24,
+        0.15789473684210525,
+        1.0,
+        0.02,
+        0.05,
+        -1,
+        0,
+        0
+      ],
+      "gemini": [
+        0.0,
+        0.32,
+        0.21052631578947367,
+        0.4666666666666667,
+        0.46,
+        0.41,
+        0.21999999999999997,
+        -3312.6935,
+        0
+      ],
+      "sarvam": [
+        0.0,
+        0.24,
+        0.15789473684210525,
+        0.0,
+        0.02,
+        0.05,
+        1.0,
+        -5095.6475,
+        -0.10261133333333333
+      ]
+    }
+  },
+  "previous_triage_candidate": "gemini-3.5-flash-lite",
+  "reason": "Sarvam retained 4/30 across 1/3 groups. No further inference authorized.",
+  "recommendation": "Retain deterministic alerts and mandatory human review. Neither pilot is production ready.",
+  "remaining_development": 7,
+  "remaining_heldout": 30,
+  "revision_promoted": false,
+  "scenarios_only": {
+    "gemini": {
+      "currency": "USD",
+      "estimated_cost": 0.0,
+      "logical_requests": 200
+    },
+    "sarvam": {
+      "currency": "INR",
+      "estimated_cost": 19.6134,
+      "logical_requests": 200
+    }
+  },
+  "selected_for_autonomy": null,
+  "stage": "development pilot only"
+}

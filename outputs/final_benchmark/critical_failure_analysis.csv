@@ -1,0 +1,2 @@
+conversation_id,evaluator_id,severity,reference,deterministic,gemini,groq
+conv_0087,E01,CRITICAL,FAIL,INDETERMINATE,PASS,INDETERMINATE

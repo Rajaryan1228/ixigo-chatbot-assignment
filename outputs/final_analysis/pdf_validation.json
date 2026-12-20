@@ -1,0 +1,20 @@
+{
+  "measurements": [
+    {
+      "min_font_pt": 5.288,
+      "text_characters": 5412
+    },
+    {
+      "min_font_pt": 7.2,
+      "text_characters": 5779
+    }
+  ],
+  "pages": 2,
+  "paths": [
+    "ShopEase Evaluation Report.pdf",
+    "outputs/final_analysis/ShopEase Evaluation Report.pdf"
+  ],
+  "readability": "Small diagram labels and tables may require zoom. Historical layout checks apply only to the earlier report.",
+  "rendering": "1.27.2.3",
+  "sha256": "afcc4164abfcb6e9384a764f2b0e16ec47bf52c1c273ec0ffccd9769ab871167"
+}

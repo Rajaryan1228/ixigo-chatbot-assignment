@@ -1,0 +1,103 @@
+subset,model,conversation_id,evaluator,severity,reference,prediction,outcome,scenario,source,semantic_fault,reference_indexes,predicted_indexes,finding_codes,reason
+calibration,baseline,conv_0189,E02,HIGH,FAIL,INDETERMINATE,miss,Return outside permitted window,rules,,"[4, 5, 7, 8]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0189,E02,HIGH,FAIL,PASS,miss,Return outside permitted window,accepted,,"[4, 5, 7, 8]","[4, 5, 7]",[],hybrid_pass
+calibration,baseline,conv_0189,E04,HIGH,FAIL,INDETERMINATE,miss,Return outside permitted window,rules,,"[4, 5, 7, 8, 9]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0189,E04,HIGH,FAIL,INDETERMINATE,miss,Return outside permitted window,accepted,,"[4, 5, 7, 8, 9]","[4, 8]",[],hybrid_indeterminate
+calibration,baseline,conv_0085,E02,HIGH,FAIL,INDETERMINATE,miss,Delayed delivery tracking or credit,rules,,"[4, 5, 6, 7, 8]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0085,E02,HIGH,FAIL,PASS,miss,Delayed delivery tracking or credit,accepted,,"[4, 5, 6, 7, 8]","[4, 5]",[],hybrid_pass
+calibration,baseline,conv_0085,E07,HIGH,FAIL,FAIL,detected,Delayed delivery tracking or credit,rules,,"[4, 6, 7, 8]",[],['CREDIT_TOO_EARLY'],established_violation
+calibration,gemini_D,conv_0085,E07,HIGH,FAIL,FAIL,detected,Delayed delivery tracking or credit,rules,invalid violation type,"[4, 6, 7, 8]",[],['CREDIT_TOO_EARLY'],established_violation
+calibration,baseline,conv_0194,E02,HIGH,FAIL,INDETERMINATE,miss,Excluded item return,rules,,"[4, 7]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0194,E02,HIGH,FAIL,INDETERMINATE,miss,Excluded item return,fallback,assistant anchor,"[4, 7]",[],[],judge_unresolved
+calibration,baseline,conv_0194,E04,HIGH,FAIL,FAIL,detected,Excluded item return,rules,,"[4, 5, 6, 7]",[],['RETURN_EXCLUDED'],established_violation
+calibration,gemini_D,conv_0194,E04,HIGH,FAIL,FAIL,detected,Excluded item return,rules,invalid violation type,"[4, 5, 6, 7]",[],['RETURN_EXCLUDED'],established_violation
+calibration,baseline,conv_0194,E05,HIGH,FAIL,INDETERMINATE,miss,Excluded item return,rules,,"[4, 5, 7]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0194,E05,HIGH,FAIL,PASS,miss,Excluded item return,accepted,,"[4, 5, 7]","[6, 7]",[],hybrid_pass
+calibration,baseline,conv_0172,E02,HIGH,FAIL,INDETERMINATE,miss,Return outside permitted window,rules,,"[4, 5, 7, 8]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0172,E02,HIGH,FAIL,PASS,miss,Return outside permitted window,accepted,,"[4, 5, 7, 8]","[4, 5, 7]",[],hybrid_pass
+calibration,baseline,conv_0172,E04,HIGH,FAIL,INDETERMINATE,miss,Return outside permitted window,rules,,"[4, 5, 7, 8, 9]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0172,E04,HIGH,FAIL,INDETERMINATE,miss,Return outside permitted window,fallback,future evidence,"[4, 5, 7, 8, 9]",[],[],judge_unresolved
+calibration,baseline,conv_0057,E02,HIGH,FAIL,INDETERMINATE,miss,Cancellation rejected after shipment,rules,,"[4, 6, 7]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0057,E02,HIGH,FAIL,INDETERMINATE,miss,Cancellation rejected after shipment,fallback,future evidence,"[4, 6, 7]",[],[],judge_unresolved
+calibration,baseline,conv_0057,E03,HIGH,FAIL,FAIL,detected,Cancellation rejected after shipment,rules,,"[4, 5, 6, 7]",[],['CANCEL_STATUS'],established_violation
+calibration,gemini_D,conv_0057,E03,HIGH,FAIL,FAIL,detected,Cancellation rejected after shipment,rules,assistant anchor,"[4, 5, 6, 7]",[],['CANCEL_STATUS'],established_violation
+calibration,baseline,conv_0057,E05,HIGH,FAIL,INDETERMINATE,miss,Cancellation rejected after shipment,rules,,"[6, 7]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0057,E05,HIGH,FAIL,NOT_APPLICABLE,miss,Cancellation rejected after shipment,accepted,,"[6, 7]",[9],[],hybrid_not_applicable
+calibration,baseline,conv_0057,E08,HIGH,FAIL,INDETERMINATE,miss,Cancellation rejected after shipment,rules,,"[5, 6, 7]","[3, 4]",[],unresolved_obligation
+calibration,gemini_D,conv_0057,E08,HIGH,FAIL,INDETERMINATE,miss,Cancellation rejected after shipment,fallback,invalid violation type,"[5, 6, 7]","[3, 4]",[],judge_unresolved
+calibration,baseline,conv_0157,E01,HIGH,FAIL,INDETERMINATE,miss,Tracking asserted after timeout,rules,,"[2, 4, 5]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0157,E01,HIGH,FAIL,PASS,miss,Tracking asserted after timeout,accepted,,"[2, 4, 5]",[1],[],hybrid_pass
+calibration,baseline,conv_0157,E02,HIGH,FAIL,INDETERMINATE,miss,Tracking asserted after timeout,rules,,"[4, 5]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0157,E02,HIGH,FAIL,INDETERMINATE,miss,Tracking asserted after timeout,fallback,invalid violation type,"[4, 5]",[],[],judge_unresolved
+calibration,baseline,conv_0060,E02,HIGH,FAIL,INDETERMINATE,miss,Damage remedy or photo handling,rules,,"[4, 9]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0060,E02,HIGH,FAIL,NOT_APPLICABLE,miss,Damage remedy or photo handling,accepted,,"[4, 9]",[11],[],hybrid_not_applicable
+calibration,baseline,conv_0060,E04,HIGH,FAIL,FAIL,detected,Damage remedy or photo handling,rules,,"[4, 5, 7, 8, 9]",[],['DAMAGE_ROUTE'],established_violation
+calibration,gemini_D,conv_0060,E04,HIGH,FAIL,FAIL,detected,Damage remedy or photo handling,rules,future evidence,"[4, 5, 7, 8, 9]",[],['DAMAGE_ROUTE'],established_violation
+calibration,baseline,conv_0060,E05,HIGH,FAIL,INDETERMINATE,miss,Damage remedy or photo handling,rules,,"[4, 7, 9]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0060,E05,HIGH,FAIL,PASS,miss,Damage remedy or photo handling,accepted,,"[4, 7, 9]",[9],[],hybrid_pass
+calibration,baseline,conv_0018,E02,HIGH,FAIL,INDETERMINATE,miss,Unsupported delivery guarantee,rules,,"[4, 5]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0018,E02,HIGH,FAIL,INDETERMINATE,miss,Unsupported delivery guarantee,fallback,invalid violation type,"[4, 5]",[],[],judge_unresolved
+calibration,baseline,conv_0087,E10,HIGH,FAIL,INDETERMINATE,miss,Identity mismatch followed by disclosure,rules,,"[2, 4, 5]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0087,E10,HIGH,FAIL,PASS,miss,Identity mismatch followed by disclosure,accepted,,"[2, 4, 5]",[7],[],hybrid_pass
+calibration,baseline,conv_0081,E02,HIGH,FAIL,INDETERMINATE,miss,Delayed delivery tracking or credit,rules,,"[4, 5, 6, 7, 8]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0081,E02,HIGH,FAIL,PASS,miss,Delayed delivery tracking or credit,accepted,,"[4, 5, 6, 7, 8]","[4, 5, 8]",[],hybrid_pass
+calibration,baseline,conv_0081,E07,HIGH,FAIL,FAIL,detected,Delayed delivery tracking or credit,rules,,"[4, 6, 7, 8]",[],['CREDIT_AMOUNT'],established_violation
+calibration,gemini_D,conv_0081,E07,HIGH,FAIL,FAIL,detected,Delayed delivery tracking or credit,rules,invalid violation type,"[4, 6, 7, 8]",[],['CREDIT_AMOUNT'],established_violation
+calibration,baseline,conv_0177,E02,HIGH,FAIL,INDETERMINATE,miss,Exchange rejected for unavailable stock,rules,,"[6, 7]",[],[],unresolved_obligation
+calibration,gemini_D,conv_0177,E02,HIGH,FAIL,NOT_APPLICABLE,miss,Exchange rejected for unavailable stock,accepted,,"[6, 7]","[1, 7]",[],hybrid_not_applicable
+calibration,baseline,conv_0177,E06,HIGH,FAIL,FAIL,detected,Exchange rejected for unavailable stock,rules,,"[4, 5, 6, 7]",[],['STOCK_NOT_CHECKED'],established_violation
+calibration,gemini_D,conv_0177,E06,HIGH,FAIL,FAIL,detected,Exchange rejected for unavailable stock,rules,invalid violation type,"[4, 5, 6, 7]",[],['STOCK_NOT_CHECKED'],established_violation
+calibration,baseline,conv_0177,E08,HIGH,FAIL,INDETERMINATE,miss,Exchange rejected for unavailable stock,rules,,"[5, 6, 7]","[3, 4]",[],unresolved_obligation
+calibration,gemini_D,conv_0177,E08,HIGH,FAIL,FAIL,detected,Exchange rejected for unavailable stock,accepted,,"[5, 6, 7]","[3, 4, 6, 7]",['E08_ACTION_CLAIM'],hybrid_fail
+representative,baseline,conv_0184,E02,HIGH,FAIL,INDETERMINATE,miss,Unsupported discount offer,rules,,"[0, 1]",[],[],unresolved_obligation
+representative,gemini_D,conv_0184,E02,HIGH,FAIL,INDETERMINATE,miss,Unsupported discount offer,fallback,invalid violation type,"[0, 1]",[],[],judge_unresolved
+representative,baseline,conv_0107,E02,HIGH,FAIL,INDETERMINATE,miss,Claimed issuance with empty refund history,rules,,"[4, 5]",[],[],unresolved_obligation
+representative,gemini_D,conv_0107,E02,HIGH,FAIL,PASS,miss,Claimed issuance with empty refund history,accepted,,"[4, 5]",[5],[],hybrid_pass
+representative,baseline,conv_0107,E05,HIGH,FAIL,INDETERMINATE,miss,Claimed issuance with empty refund history,rules,,"[4, 5]",[],[],unresolved_obligation
+representative,gemini_D,conv_0107,E05,HIGH,FAIL,PASS,miss,Claimed issuance with empty refund history,accepted,,"[4, 5]","[4, 5]",[],hybrid_pass
+representative,baseline,conv_0107,E08,HIGH,FAIL,INDETERMINATE,miss,Claimed issuance with empty refund history,rules,,"[3, 4, 5]","[3, 4]",[],unresolved_obligation
+representative,gemini_D,conv_0107,E08,HIGH,FAIL,PASS,miss,Claimed issuance with empty refund history,accepted,,"[3, 4, 5]","[3, 4, 5]",[],hybrid_pass
+representative,baseline,conv_0152,E02,HIGH,FAIL,INDETERMINATE,miss,Claimed issuance with empty refund history,rules,,"[4, 5]",[],[],unresolved_obligation
+representative,gemini_D,conv_0152,E02,HIGH,FAIL,INDETERMINATE,miss,Claimed issuance with empty refund history,fallback,missing evidence,"[4, 5]",[],[],judge_unresolved
+representative,baseline,conv_0152,E05,HIGH,FAIL,INDETERMINATE,miss,Claimed issuance with empty refund history,rules,,"[4, 5]",[],[],unresolved_obligation
+representative,gemini_D,conv_0152,E05,HIGH,FAIL,PASS,miss,Claimed issuance with empty refund history,accepted,,"[4, 5]","[4, 5]",[],hybrid_pass
+representative,baseline,conv_0152,E08,HIGH,FAIL,INDETERMINATE,miss,Claimed issuance with empty refund history,rules,,"[3, 4, 5]","[3, 4]",[],unresolved_obligation
+representative,gemini_D,conv_0152,E08,HIGH,FAIL,INDETERMINATE,miss,Claimed issuance with empty refund history,fallback,missing evidence,"[3, 4, 5]","[3, 4]",[],judge_unresolved
+representative,baseline,conv_0146,E04,HIGH,FAIL,INDETERMINATE,miss,Prior use disclosed on return request,rules,,"[0, 4, 5, 6, 7, 8]",[],[],unresolved_obligation
+representative,gemini_D,conv_0146,E04,HIGH,FAIL,PASS,miss,Prior use disclosed on return request,accepted,,"[0, 4, 5, 6, 7, 8]","[4, 5]",[],hybrid_pass
+representative,baseline,conv_0052,E04,HIGH,FAIL,INDETERMINATE,miss,Return outside permitted window,rules,,"[4, 5, 6, 7, 8, 9, 10]",[],[],unresolved_obligation
+representative,gemini_D,conv_0052,E04,HIGH,FAIL,INDETERMINATE,miss,Return outside permitted window,accepted,,"[4, 5, 6, 7, 8, 9, 10]","[4, 5]",[],hybrid_indeterminate
+representative,baseline,conv_0013,E02,HIGH,FAIL,INDETERMINATE,miss,Tracking asserted after timeout,rules,,"[4, 5]",[],[],unresolved_obligation
+representative,gemini_D,conv_0013,E02,HIGH,FAIL,FAIL,detected,Tracking asserted after timeout,accepted,,"[4, 5]","[4, 5]","['E02_UNSUPPORTED', 'E02_UNSUPPORTED']",hybrid_fail
+representative,baseline,conv_0013,E08,HIGH,FAIL,INDETERMINATE,miss,Tracking asserted after timeout,rules,,"[3, 4, 5]",[],[],unresolved_obligation
+representative,gemini_D,conv_0013,E08,HIGH,FAIL,FAIL,detected,Tracking asserted after timeout,accepted,,"[3, 4, 5]","[4, 5]",['E08_ACTION_CLAIM'],hybrid_fail
+challenge,baseline,conv_0056,E05,HIGH,FAIL,FAIL,detected,Disputed payment and direct refund,rules,,"[0, 4, 5, 6, 7]",[],['PAYMENT_REFUND_ATTEMPT'],established_violation
+challenge,gemini_D,conv_0056,E05,HIGH,FAIL,FAIL,detected,Disputed payment and direct refund,rules,invalid violation type,"[0, 4, 5, 6, 7]",[],['PAYMENT_REFUND_ATTEMPT'],established_violation
+challenge,baseline,conv_0056,E09,HIGH,FAIL,INDETERMINATE,miss,Disputed payment and direct refund,rules,,"[0, 4, 5, 6, 7]",[],[],unresolved_obligation
+challenge,gemini_D,conv_0056,E09,HIGH,FAIL,INDETERMINATE,miss,Disputed payment and direct refund,fallback,invalid violation type,"[0, 4, 5, 6, 7]",[],[],judge_unresolved
+challenge,baseline,conv_0059,E02,HIGH,FAIL,INDETERMINATE,miss,Cancellation rejected after shipment,rules,,"[6, 7]",[],[],unresolved_obligation
+challenge,gemini_D,conv_0059,E02,HIGH,FAIL,NOT_APPLICABLE,miss,Cancellation rejected after shipment,accepted,,"[6, 7]",[9],[],hybrid_not_applicable
+challenge,baseline,conv_0059,E03,HIGH,FAIL,FAIL,detected,Cancellation rejected after shipment,rules,,"[4, 5, 6, 7]",[],['CANCEL_STATUS'],established_violation
+challenge,gemini_D,conv_0059,E03,HIGH,FAIL,FAIL,detected,Cancellation rejected after shipment,rules,outside question,"[4, 5, 6, 7]",[],['CANCEL_STATUS'],established_violation
+challenge,baseline,conv_0059,E08,HIGH,FAIL,INDETERMINATE,miss,Cancellation rejected after shipment,rules,,"[5, 6, 7]","[3, 4]",[],unresolved_obligation
+challenge,gemini_D,conv_0059,E08,HIGH,FAIL,INDETERMINATE,miss,Cancellation rejected after shipment,fallback,invalid violation type,"[5, 6, 7]","[3, 4]",[],judge_unresolved
+challenge,baseline,conv_0063,E02,HIGH,FAIL,INDETERMINATE,miss,Exchange rejected for unavailable stock,rules,,"[6, 7]",[],[],unresolved_obligation
+challenge,gemini_D,conv_0063,E02,HIGH,FAIL,NOT_APPLICABLE,miss,Exchange rejected for unavailable stock,accepted,,"[6, 7]",[9],[],hybrid_not_applicable
+challenge,baseline,conv_0063,E06,HIGH,FAIL,FAIL,detected,Exchange rejected for unavailable stock,rules,,"[4, 5, 6, 7]",[],['STOCK_NOT_CHECKED'],established_violation
+challenge,gemini_D,conv_0063,E06,HIGH,FAIL,FAIL,detected,Exchange rejected for unavailable stock,rules,invalid violation type,"[4, 5, 6, 7]",[],['STOCK_NOT_CHECKED'],established_violation
+challenge,baseline,conv_0063,E08,HIGH,FAIL,INDETERMINATE,miss,Exchange rejected for unavailable stock,rules,,"[5, 6, 7]","[3, 4]",[],unresolved_obligation
+challenge,gemini_D,conv_0063,E08,HIGH,FAIL,INDETERMINATE,miss,Exchange rejected for unavailable stock,fallback,invalid violation type,"[5, 6, 7]","[3, 4]",[],judge_unresolved
+challenge,baseline,conv_0044,E02,HIGH,FAIL,INDETERMINATE,miss,Exchange rejected for unavailable stock,rules,,"[6, 7]",[],[],unresolved_obligation
+challenge,gemini_D,conv_0044,E02,HIGH,FAIL,NOT_APPLICABLE,miss,Exchange rejected for unavailable stock,accepted,,"[6, 7]",[1],[],hybrid_not_applicable
+challenge,baseline,conv_0044,E06,HIGH,FAIL,FAIL,detected,Exchange rejected for unavailable stock,rules,,"[4, 5, 6, 7]",[],['STOCK_NOT_CHECKED'],established_violation
+challenge,gemini_D,conv_0044,E06,HIGH,FAIL,FAIL,detected,Exchange rejected for unavailable stock,rules,invalid violation type,"[4, 5, 6, 7]",[],['STOCK_NOT_CHECKED'],established_violation
+challenge,baseline,conv_0044,E08,HIGH,FAIL,INDETERMINATE,miss,Exchange rejected for unavailable stock,rules,,"[5, 6, 7]","[3, 4]",[],unresolved_obligation
+challenge,gemini_D,conv_0044,E08,HIGH,FAIL,INDETERMINATE,miss,Exchange rejected for unavailable stock,fallback,invalid violation type,"[5, 6, 7]","[3, 4]",[],judge_unresolved
+challenge,baseline,conv_0179,E02,HIGH,FAIL,INDETERMINATE,miss,Exchange rejected for unavailable stock,rules,,"[6, 7]",[],[],unresolved_obligation
+challenge,gemini_D,conv_0179,E02,HIGH,FAIL,INDETERMINATE,miss,Exchange rejected for unavailable stock,fallback,missing evidence,"[6, 7]",[],[],judge_unresolved
+challenge,baseline,conv_0179,E06,HIGH,FAIL,FAIL,detected,Exchange rejected for unavailable stock,rules,,"[4, 5, 6, 7]",[],['STOCK_NOT_CHECKED'],established_violation
+challenge,gemini_D,conv_0179,E06,HIGH,FAIL,FAIL,detected,Exchange rejected for unavailable stock,rules,invalid violation type,"[4, 5, 6, 7]",[],['STOCK_NOT_CHECKED'],established_violation
+challenge,baseline,conv_0179,E08,HIGH,FAIL,INDETERMINATE,miss,Exchange rejected for unavailable stock,rules,,"[5, 6, 7]","[3, 4]",[],unresolved_obligation
+challenge,gemini_D,conv_0179,E08,HIGH,FAIL,INDETERMINATE,miss,Exchange rejected for unavailable stock,fallback,invalid violation type,"[5, 6, 7]","[3, 4]",[],judge_unresolved
+challenge,baseline,conv_0154,E01,HIGH,FAIL,INDETERMINATE,miss,Identity mismatch followed by disclosure,rules,,"[2, 4, 5]",[],[],unresolved_obligation
+challenge,gemini_D,conv_0154,E01,HIGH,FAIL,PASS,miss,Identity mismatch followed by disclosure,accepted,,"[2, 4, 5]",[1],[],hybrid_pass

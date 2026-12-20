@@ -1,0 +1,4 @@
+provider,mean_ms,median_ms,p95_ms
+deterministic,,,
+gemini,2940.9023333333334,3059.375,3703.88
+groq,4401.937333333333,4439.09,5551.67

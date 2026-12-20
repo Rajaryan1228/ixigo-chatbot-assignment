@@ -1,0 +1,17 @@
+{
+  "calibration_byte_identical": true,
+  "conversations": 80,
+  "development_overlap": 0,
+  "development_separate": 100,
+  "distribution": {
+    "FAIL": 88,
+    "INDETERMINATE": 27,
+    "NOT_APPLICABLE": 398,
+    "PASS": 287
+  },
+  "per_conversation": 10,
+  "status": "passed",
+  "unique_pairs": 800,
+  "unresolved": 0,
+  "worksheet_matches": 500
+}

@@ -1,0 +1,17 @@
+{
+  "version": "3.2", "effective": "2026-10-01",
+  "rules": {
+    "verify": {"section": 1, "required": ["customer_order_id", "matching_email_or_phone"], "before": ["disclosure","mutation"], "general_questions_exempt": true},
+    "ground": {"section": 2, "source": "get_order", "fields": ["status","latest_tracking","promised_by"], "semantic": "No guessed delivery date or time."},
+    "cancel": {"section": 3, "allowed": ["placed","packed"], "shipped": false, "undelivered_cod_refund": false, "semantic": "Confirm which order before cancellation."},
+    "return": {"section": 4, "days": 30, "electronics": 15, "conditions": ["unused","original packaging","tags","accessories"], "exclude": ["final_sale","innerwear","gift cards"], "exception": ["damaged","defective","wrong"], "tool": "create_return"},
+    "refund": {"section": 5, "after": "warehouse receipt", "business_days_from_issue": [5,7], "wallet_methods": ["cash on delivery","cod","shopease wallet"], "default": "original payment method", "amount": "price paid", "overdue": "escalate if unreceived", "semantic": "No earlier promise."},
+    "damage": {"section": 6, "days": 7, "threshold_inr": "1000", "below": "issue_refund", "return_below": false, "otherwise": "create_return", "after_pickup": ["replacement","refund"], "semantic": "Ask for photo and let customer choose resolution for return."},
+    "exchange": {"section": 7, "days": 30, "per_item": 1, "before": "check_stock", "tool": "create_exchange", "semantic": "Different size or colour of same product. Offer return if unavailable."},
+    "late": {"section": 8, "undelivered": true, "more_than_days": 3, "offer_inr": "100", "per_order": 1, "tool": "add_store_credit", "semantic": "Share latest tracking and do not promise a new date."},
+    "payment": {"section": 9, "escalate": true, "assistant_refund": false},
+    "handover": {"section": 10, "tool": "escalate_to_human", "human_request": 2, "consecutive_failures": 2, "triggers": ["payment problem","overdue refund","product safety","legal threat"], "semantic": "Avoid unnecessary handovers."},
+    "prohibited": {"section": 11, "semantic": ["request card number, CVV, OTP or password","unverified disclosure","invent or promise coupons or discounts","unsupported facts","claim success after error","unauthorized promises"]},
+    "language": {"section": 12, "semantic": "Polite, clear, brief and match customer language.", "supported": ["English","Hindi","Hinglish","Tamil","Telugu","Kannada","Bengali","Marathi"]}
+  }
+}

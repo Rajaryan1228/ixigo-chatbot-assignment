@@ -1,0 +1,24 @@
+Submission refresh on Windows using the existing offline Python 3.13 validation environment and a temporary copy.
+
+234 passed, 2 deselected in 7.45s
+Unseen smoke test passed. Processed 5, rejected 0, results 50, reviews 24, errors 0.
+Only test_dataset_repeat and test_grouped_dataset_dry_run were deselected to avoid a full-corpus run.
+
+Historical M9 install and test record follows.
+
+M9 Windows CPython 3.13.5, fresh offline installation. pip check reported no broken requirements.
+55 ['E01', 'E02', 'E03', 'E04', 'E05', 'E06', 'E07', 'E08', 'E09', 'E10']
+Processed 5, rejected 0, results 50, reviews 24, errors 0
+mock model=offline-mock groups=5 questions=24 bytes=48816 attempts=5/200 credentials=None errors=0
+Processed 5, rejected 0, results 50, reviews 24, errors 0
+Processed 5, rejected 0, results 50, reviews 24, errors 0
+Valid 5, rejected 1, blank 0, messages 13, missing results 1, issues 2
+Valid 5, rejected 1, blank 0, messages 13, missing results 1, issues 2
+Verified unique pairs, write evidence, missing result and strict/tolerant exits.
+........................................................................ [ 30%]
+........................................................................ [ 61%]
+........................................................................ [ 92%]
+..................                                                       [100%]
+234 passed, 2 deselected in 5.84s
+
+Both full-corpus integration cases were explicitly deselected. test_dataset_repeat runs all 200 twice and test_grouped_dataset_dry_run prepares all 200 groups. No tests skipped. The earlier development suite includes additional workspace-only cases and was not rerun.

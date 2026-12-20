@@ -1,0 +1,7 @@
+# Evaluation flow
+
+1. The CLI validates each JSONL record through ingestion and schemas. It retains original line numbers and message indexes. Strict mode fails on invalid records. Audit reports missing tool results separately.
+2. Context links tool calls and results within each chat and tracks the evidence available at each event. The registry runs E01 through E10 against the packaged policy rules. A missing result cannot establish successful execution.
+3. The runner returns a typed result per pair. Structural failures retain precedence. Unresolved text questions can enter grouped, privacy-transformed semantic review. Invalid replies fall back to the maintained baseline. See [judge settings](docs/JUDGE.md).
+4. Reporting emits JSONL decisions, findings and summary tables. Root-cause analysis groups supported incidents, counts maximum severity per category and chat, and retains evidence indexes for inspection. Consult [rankings](outputs/root_cause/root_cause_rankings.csv) and [actions](outputs/root_cause/recommendations.csv).
+5. Offline scoring joins by chat ID and evaluator ID. The positive class is FAIL. Binary accuracy counts all other states together. Four-way agreement distinguishes uncertainty from inapplicability. References stay outside inference. The source package is preserved intact to match the frozen implementation. Historical development utilities may require private workspace inputs and are outside the reviewer workflow.
